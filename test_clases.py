@@ -199,7 +199,7 @@ def test_descargar_datos_corruptos(agenda_de_prueba, tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     with open("Datos.json", "w", encoding="utf-8") as a:
         json.dump([{"nombre": "Ana"}], a)
-        assert agenda_de_prueba.descargar_datos() == []
+    assert agenda_de_prueba.descargar_datos() == []
 
     with open("Datos.json", "w", encoding="utf-8") as f:
         json.dump(
@@ -215,7 +215,7 @@ def test_descargar_datos_corruptos(agenda_de_prueba, tmp_path, monkeypatch):
             ],
             f,
         )
-        assert agenda_de_prueba.descargar_datos() == []
+    assert agenda_de_prueba.descargar_datos() == []
 
     with open("Datos.json", "w", encoding="utf-8") as f:
         json.dump(
@@ -231,7 +231,7 @@ def test_descargar_datos_corruptos(agenda_de_prueba, tmp_path, monkeypatch):
             ],
             f,
         )
-        assert agenda_de_prueba.descargar_datos() == []
+    assert agenda_de_prueba.descargar_datos() == []
 
 
 def test_añadir_etiqueta(contacto_de_prueba1):
