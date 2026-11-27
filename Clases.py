@@ -92,7 +92,6 @@ class Agenda:
         if retorno:
             etiqueta = pedir_etiqueta()
             contacto.añadir_etiqueta(etiqueta)
-            self.guardar_json()
 
 
     def añadir_etiqueta(self, nombre, etiqueta):
