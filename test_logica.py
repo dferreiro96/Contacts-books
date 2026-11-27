@@ -31,7 +31,7 @@ def test_gestionar_edicion_de_nombre_de_contacto_que_existe(agenda_de_prueba):
         with patch("logica.pedir_opcion", return_value=1):
             assert gestionar_edicion_de_contactos(agenda_de_prueba) == True
     
-def test_gestionar_edicion_de_nombre_de_contacto_que_no_existe(agenda_de_prueba):
+def test_gestionar_edicion_de_contacto_que_no_existe(agenda_de_prueba):
     with patch("logica.pedir_nombre", return_value="Maria"):
         assert gestionar_edicion_de_contactos(agenda_de_prueba) == False
         
