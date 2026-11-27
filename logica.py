@@ -81,6 +81,7 @@ def modificar_fecha_de_cumpleaños(mi_agenda: Agenda, nombre):
     nueva_fecha_de_cumpleaños = mi_agenda.modificar_fecha_de_cumpleaños(nombre)
     if nueva_fecha_de_cumpleaños:
         print("\nHa cambiado la fecha de cumpleaños correctamente.")
+
     else:
         print("\nNo se le puede añadir fecha de cumpleaños a ese tipo de contacto")
 
@@ -134,6 +135,7 @@ def gestionar_edicion_de_contactos(mi_agenda: Agenda):
                 return True
             case 4:
                 modificar_fecha_de_cumpleaños(mi_agenda, nombre)
+                return True
             case 5:
                 modificar_etiquetas(mi_agenda, nombre)
             case 6:

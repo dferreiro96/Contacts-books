@@ -45,7 +45,6 @@ def pedir_correo_electronico():
 def pedir_fecha_cumple():
     while True:
         fecha_str = input("\nIntroduce la fecha de cumpleaños del contacto (DD/MM): ")
-
         try:
             fecha_valida = datetime.strptime(fecha_str + "/2000", "%d/%m/%Y").date()
             return fecha_valida

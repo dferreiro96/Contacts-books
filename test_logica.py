@@ -1,8 +1,7 @@
 import pytest
 from clases import Agenda, ContactoLaboral, ContactoPersonal
-from datetime import datetime
+from datetime import datetime, date
 from logica import modificar_etiquetas, gestionar_edicion_de_contactos
-from utilidades import pedir_nombre
 from unittest.mock import patch
 
 @pytest.fixture
@@ -46,4 +45,10 @@ def test_gestionar_edicion_de_correo_de_contacto_que_existe(agenda_de_prueba):
     with patch("logica.pedir_nombre", return_value="Ana"): 
         with patch("logica.pedir_opcion", return_value=3):
             with patch("logica.pedir_correo_electronico", return_value="daniel@gmail.com"): 
+                assert gestionar_edicion_de_contactos(agenda_de_prueba) == True
+                
+def test_gestionar_edicion_de_fecha_de_cumpleaños_contacto_que_existe(agenda_de_prueba):
+    with patch("logica.pedir_nombre", return_value="Pedro"): 
+        with patch("logica.pedir_opcion", return_value=4):
+            with patch("clases.pedir_fecha_cumple", return_value=date(2000,10,12)): 
                 assert gestionar_edicion_de_contactos(agenda_de_prueba) == True
