@@ -1,83 +1,80 @@
-# Contact Book / Agenda de Contactos v.3
+## 📒 Contact Book / Agenda de Contactos v.4
 
-A Python CLI program to manage a contact book using Object-Oriented Programming: add, search, delete, and edit contacts, with JSON persistence and CSV export.
+- 📝 A Python CLI program to manage a contact book using Object-Oriented Programming: add, search, delete, and edit contacts, with JSON persistence, CSV export, and a comprehensive automated test suite.
 
-Un programa de línea de comandos en Python para gestionar una agenda de contactos usando Programación Orientada a Objetos: añadir, buscar, eliminar y editar contactos, con persistencia en JSON y exportación a CSV.
+- 📝 Un programa de línea de comandos en Python para gestionar una agenda de contactos usando Programación Orientada a Objetos: añadir, buscar, eliminar y editar contactos, con persistencia en JSON, exportación a CSV y una suite completa de pruebas automatizadas.
 
-## Features / Funcionalidades
+### ✨ Features / Funcionalidades
 
-- Object-Oriented Design: Uses inheritance (Contacto, ContactoPersonal, ContactoLaboral) and an Agenda class to manage logic. / Diseño Orientado a Objetos: Usa herencia (Contacto, ContactoPersonal, ContactoLaboral) y una clase Agenda para gestionar la lógica.
+- 🏗️ Object-Oriented Design: Uses inheritance (Contacto, ContactoPersonal, ContactoLaboral) and an Agenda class to manage logic. / Diseño Orientado a Objetos: Usa herencia (Contacto, ContactoPersonal, ContactoLaboral) y una clase Agenda para gestionar la lógica.
 
-- Add contacts with name, phone number, email, and custom tags / Añadir contactos con nombre, teléfono, correo y etiquetas personalizadas.
+- 🔄 Complete CRUD: Add, list, search, edit, and delete contacts. / CRUD Completo: Añadir, listar, buscar, editar y eliminar contactos.
 
-- Prevent duplicate names, phone numbers, and emails / Evitar nombres, teléfonos y correos duplicados.
+- 🛡️ Data Validation: Prevents duplicate names, phone numbers, and emails. / Validación de Datos: Evita nombres, teléfonos y correos duplicados.
 
-- Automatic JSON Persistence: Automatically saves changes to Datos.json. / Persistencia Automática en JSON: Guarda los cambios automáticamente en Datos.json.
+- 💾 Automatic JSON Persistence: Automatically saves changes to Datos.json. / Persistencia Automática en JSON: Guarda los cambios automáticamente en Datos.json.
 
-- Crash Protection & Backups: Creates a backup (Datos.back) if the JSON is corrupted, and saves data if the user presses Ctrl+C. / Protección contra Cierres y Copias: Crea un respaldo (Datos.back) si el JSON está corrupto, y guarda los datos si el usuario presiona Ctrl+C.
+- 🚑 Crash Protection & Backups: Creates a backup (Datos.back) if the JSON is corrupted, and saves data if the user presses Ctrl+C. / Protección contra Cierres y Copias: Crea un respaldo (Datos.back) si el JSON está corrupto, y guarda los datos si el usuario presiona Ctrl+C.
 
-- Birthday Reminder: Checks and displays a reminder at startup if any personal contact has a birthday today. / Recordatorio de Cumpleaños: Verifica y muestra un aviso al iniciar si algún contacto personal está de cumpleaños hoy.
+- 🎂 Birthday Reminder: Checks and displays a reminder at startup if any personal contact has a birthday today. / Recordatorio de Cumpleaños: Verifica y muestra un aviso al iniciar si algún contacto personal está de cumpleaños hoy.
 
-- CSV Export: Export the contact list to Excel. / Exportación a CSV: Exporta la lista de contactos a Excel.
+- 📊 CSV Export: Export the contact list to Excel. / Exportación a CSV: Exporta la lista de contactos a Excel.
 
-- Menu-driven interface with input validation / Interfaz con menú y validación de entradas.
+- 🧪 Automated Testing: Includes a robust test suite using pytest covering over 70% of the codebase, including edge cases, error handling, and mocked inputs. / Testing Automatizado: Incluye una suite de pruebas robusta con pytest que cubre más del 70% del código, incluyendo casos límite, manejo de errores y simulación de entradas.
 
-## What Changed / Qué Cambió
+### 📜 What Changed / Qué Cambió
 
-- This version was refactored into an Object-Oriented architecture with data persistence / Esta versión fue refactorizada a una arquitectura Orientada a Objetos con persistencia de datos.
+- 🚀 v.4: Implemented a complete automated testing suite using Pytest, achieving >70% coverage. / Implementación de una suite de testing automatizado con Pytest, logrando >70% de cobertura.
 
-### Before / Antes
+- 🏗️ v.3: Refactored into an Object-Oriented architecture with data persistence and modular design. / Refactorizado a una arquitectura Orientada a Objetos con persistencia y diseño modular.
 
-- Used a single Contacto list of dictionaries / Usaba una sola lista de diccionarios para los contactos.
+- ⚙️ v.2: Refactored from a single script into a program with functions. / Refactorizado de un script único a un programa con funciones.
 
-- No file persistence (data lost on exit) / Sin persistencia de archivos (se perdían los datos al salir).
+- 🌱 v.1: Initial single-file script. / Script inicial de un solo archivo.
 
-- Monolithic menu logic / Lógica del menú monolítica.
+### 📂 Project Structure / Estructura del Proyecto
 
-### After / Después
+The code is fully modularized to separate concerns (UI, Logic, Data, and Tests):
 
-- Inheritance & super(): ContactoPersonal and ContactoLaboral inherit from Contacto. / Herencia y super(): ContactoPersonal y ContactoLaboral heredan de Contacto.
+![alt text](estructura.png)
 
-- File Handling: JSON for reading/writing state, CSV for exporting. / Manejo de Archivos: JSON para leer/escribir el estado, CSV para exportar.
+### ⚙️ Requirements / Requisitos
 
-- Modular UI: The programa() function acts as a router, calling smaller action functions (gestionar_agregar_contactos, gestionar_edicion_de_contactos, etc.). / UI Modular: La función programa() actúa como enrutador, llamando a funciones de acción más pequeñas.
+- 🐍 Python 3.10 or higher (uses match statements) / Python 3.10 o superior (usa match).
 
-## Function List / Lista de Funciones principales
+- 📦 Standard library only for the app (json, csv, datetime, shutil) / Solo librería estándar para la app.
 
-- class Contacto (Base class: name, phone, email, tags) / (Clase base: nombre, teléfono, correo, etiquetas)
+- 🧪 Testing: pytest and pytest-cov (install via pip install pytest pytest-cov).
 
-- class ContactoPersonal(Contacto) (Adds birthday and relationship) / (Añade cumpleaños y parentesco)
+### 🧠 What I Learned / Lo que Aprendí
 
-- class ContactoLaboral(Contacto) (Adds company and position) / (Añade empresa y cargo)
+- 🏗️ Object-Oriented Programming: Classes, Inheritance (super()), and Polymorphism (isinstance). / Programación Orientada a Objetos: Clases, Herencia (super()) y Polimorfismo (isinstance).
 
-- class Agenda (Manages the contact list, persistence, and searches) / (Gestiona la lista de contactos, persistencia y búsquedas)
+- 💾 Data Persistence: Using __dict__ to serialize objects to JSON and reconstructing them. / Persistencia de Datos: Usar __dict__ para serializar objetos a JSON y reconstruirlos.
 
-- programa() — Main loop and exception handling / Bucle principal y manejo de excepciones
+- 📊 File Export: Using csv.DictWriter for Excel reports and string formatting (.strftime). / Exportación de Archivos: Usar csv.DictWriter para reportes en Excel y formateo de strings.
 
-- gestionar_agregar_contactos(), gestionar_busqueda_de_contactos(), gestionar_edicion_de_contactos() — UI routers / Enrutadores de la interfaz
+- 🚑 Exception Handling: Catching specific errors (FileNotFoundError, KeyError) and managing KeyboardInterrupt to save data safely. / Manejo de Excepciones: Capturar errores específicos y gestionar KeyboardInterrupt para guardar datos de forma segura.
 
-## Requirements / Requisitos
+- 🔄 Refactoring: Splitting a large codebase into small, testable functions and separating UI from business logic. / Refactorización: Dividir un código grande en funciones pequeñas y separar la interfaz de la lógica de negocio.
 
-- Python 3.10 or higher (uses match statements) / Python 3.10 o superior (usa match).
+- 🧪 Automated Testing (Pytest): Writing unit tests, using fixtures, mocking inputs (patch), testing error paths, and measuring coverage (pytest-cov). / Testing Automatizado (Pytest): Escribir pruebas unitarias, usar fixtures, simular entradas (patch), probar rutas de error y medir cobertura.
 
-- Standard library only (json, csv, datetime, shutil) / Solo librería estándar.
-
-## What I Learned / Lo que Aprendí
-
-- Object-Oriented Programming: Classes, Inheritance (super()), and Polymorphism (isinstance). / Programación Orientada a Objetos: Clases, Herencia (super()) y Polimorfismo (isinstance).
-
-- Data Persistence: Using __dict__ to serialize objects to JSON and reconstructing them. / Persistencia de Datos: Usar __dict__ para serializar objetos a JSON y reconstruirlos.
-
-- File Export: Using csv.DictWriter for Excel reports and string formatting (.strftime). / Exportación de Archivos: Usar csv.DictWriter para reportes en Excel y formateo de strings.
-
-- Exception Handling: Catching specific errors (FileNotFoundError, KeyError) and managing KeyboardInterrupt to save data safely. / Manejo de Excepciones: Capturar errores específicos y gestionar KeyboardInterrupt para guardar datos de forma segura.
-
-- Refactoring: Splitting a large codebase into small, testable functions and separating UI from business logic. / Refactorización: Dividir un código grande en funciones pequeñas y separar la interfaz de la lógica de negocio.
-
-## Author / Autor
+### 👨‍💻 Author / Autor
 
 [dferreiro96]
 
-## How to Run / Cómo Ejecutar
+### 🚀 How to Run / Cómo Ejecutar
 
+``` bash
 python main.py
+```
+### 🧪 Run all tests / Ejecutar todos los tests
+
+```bash
+pytest
+```
+### 📊 Run tests with coverage report / Ejecutar tests con reporte de cobertura
+
+```bash
+pytest --cov --cov-branch
