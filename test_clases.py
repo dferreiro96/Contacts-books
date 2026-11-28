@@ -161,7 +161,7 @@ def test_eliminar_contacto(agenda_de_prueba):
 def test_convertir_a_diccionario(agenda_de_prueba):
     for c in agenda_de_prueba.lista_de_contactos:
         if c:
-            assert agenda_de_prueba.convertir_a_diccionario() is not None
+            assert agenda_de_prueba.convertir_a_diccionario() != []
         else:
             assert agenda_de_prueba.convertir_a_diccionario() == []
 
@@ -193,6 +193,10 @@ def test_guardar_y_descargar_datos(agenda_de_prueba):
     assert agenda_de_prueba.descargar_datos() != []
     with patch("clases.open", side_effect=FileNotFoundError):
         assert agenda_de_prueba.descargar_datos() == []
+    otra = Agenda()
+    assert [c.nombre for c in otra.lista_de_contactos] == ["Ana", "Pedro", "Juan"]
+    assert isinstance(otra.lista_de_contactos[1], ContactoPersonal)
+    assert isinstance(otra.lista_de_contactos[0], ContactoLaboral)
 
 
 def test_descargar_datos_corruptos(agenda_de_prueba, tmp_path, monkeypatch):
