@@ -162,8 +162,8 @@ def test_convertir_a_diccionario(agenda_de_prueba):
     for c in agenda_de_prueba.lista_de_contactos:
         if c:
             assert agenda_de_prueba.convertir_a_diccionario() != []
-        else:
-            assert agenda_de_prueba.convertir_a_diccionario() == []
+    datos = agenda_de_prueba.convertir_a_diccionario()
+    assert datos[1]["cumpleaños"] == "04/06"
 
 
 def test_exportar_csv(agenda_de_prueba):
