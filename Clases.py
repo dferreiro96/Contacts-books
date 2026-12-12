@@ -88,7 +88,45 @@ class Agenda:
         
         
     def guardar_en_db(self):
-        
+        for contacto in self.lista_de_contactos:
+            nombre = contacto.nombre
+            telefono = contacto.telefono
+            correo_electronico = contacto.correo_electronico
+            tipo = contacto.devoler_tipo()
+            etiquetas = ",".join(contacto.etiquetas)
+            parentesco = contacto.parentesco
+            cumpleaños = None
+            empresa = None
+            cargo = None
+            if tipo == ContactoPersonal:
+                cumpleaños = contacto.cumpleaños
+                parentesco = contacto.parentesco
+            else:
+                cargo = contacto.cargo
+                empresa = contacto.empresa
+            self.cursor.execute(""""
+                                INSERT INTO Contactos(
+                                nombre, 
+                                telefono,
+                                correo_electronico, 
+                                tipo,
+                                parentesco, 
+                                cumpleaños,
+                                empresa,
+                                cargo,
+                                etiquetas
+                                ) VALUES (?,?,?,?,?,?,?,?,?) 
+                                ON CONFLICT(nombre) DO UPDATE SET
+                                telefono=excluded.telefono,
+                                correo_electronico=excluded.correo_electronico,
+                                tipo=excluded.tipo,
+                                cumpleaños=excluded.cumpleaños,
+                                parentesco=excluded.parentesco,
+                                empresa=excluded.empresa,
+                                cargo=excluded.cargo,
+                                etiquetas=excluded.etiquetas
+                                            """, (nombre, telefono, correo_electronico, tipo, parentesco, cumpleaños, cargo, empresa, etiquetas))
+        self.conexion.commit()
         
     def comprobar_si_un_contacto_existe(self, nombre):
         for c in self.lista_de_contactos:
