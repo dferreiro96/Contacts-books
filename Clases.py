@@ -1,3 +1,4 @@
+import sqlite3
 import csv
 import json
 import shutil
@@ -63,8 +64,32 @@ class ContactoLaboral(Contacto):
 
 class Agenda:
     def __init__(self):
+        self.conexion = sqlite3.connect("agenda.db")
+        self.cursor = self.conexion.cursor()
+        self.crear_tabla()
         self.lista_de_contactos = self.descargar_datos()
 
+    def crear_tabla(self):
+        self.cursor.execute("""
+                            CREATE TABLE IF NOT EXISTS Contactos(
+                                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                                nombre TXT UNIQUE NOT NULL,
+                                telefono TXT NOT NULL,
+                                correo_electronico TXT UNIQUE NOT NULL,
+                                tipo TXT NOT NULL,
+                                cumpleaños TXT,
+                                parentestco TXT,
+                                empresa TXT,
+                                cargo TXT,
+                                etiquetas TXT
+                            )
+                            """)
+
+        
+        
+    def guardar_en_db(self):
+        
+        
     def comprobar_si_un_contacto_existe(self, nombre):
         for c in self.lista_de_contactos:
             if c.nombre == nombre:
