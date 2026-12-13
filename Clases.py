@@ -83,8 +83,9 @@ class Agenda:
                                 etiquetas TXT
                             )
                             """)
+
     def crear_tabla_laboral(self):
-            self.cursor.execute("""
+        self.cursor.execute("""
                                 CREATE TABLE IF NOT EXISTS Contactos_Laborales(
                                     id INTEGER PRIMARY KEY AUTOINCREMENT,
                                     nombre TXT UNIQUE NOT NULL,
@@ -96,7 +97,6 @@ class Agenda:
                                     etiquetas TXT
                                 )
                                 """)
-        
 
     def guardar_en_db(self):
         for contacto in self.lista_de_contactos:
@@ -109,7 +109,7 @@ class Agenda:
                 parentesco = contacto.parentesco
                 cumpleaños = contacto.cumpleaños
                 self.cursor.execute(
-                                """"
+                    """"
                                     INSERT INTO Contactos_Personales(
                                     nombre, 
                                     telefono,
@@ -127,21 +127,21 @@ class Agenda:
                                     parentesco=excluded.parentesco,
                                     etiquetas=excluded.etiquetas
                                                 """,
-                                (
-                                    nombre,
-                                    telefono,
-                                    correo_electronico,
-                                    tipo,
-                                    parentesco,
-                                    cumpleaños,
-                                    etiquetas,
-                                ),
-                            )
+                    (
+                        nombre,
+                        telefono,
+                        correo_electronico,
+                        tipo,
+                        parentesco,
+                        cumpleaños,
+                        etiquetas,
+                    ),
+                )
             elif tipo == ContactoLaboral:
                 cargo = contacto.cargo
                 empresa = contacto.empresa
                 self.cursor.execute(
-                        """"
+                    """"
                             INSERT INTO Contactos_Laborales(
                             nombre, 
                             telefono,
@@ -157,17 +157,17 @@ class Agenda:
                             cargo=excluded.cargo,
                             etiquetas=excluded.etiquetas
                                         """,
-                        (
-                            nombre,
-                            telefono,
-                            correo_electronico,
-                            tipo,
-                            empresa,
-                            cargo,
-                            etiquetas,
-                        ),
-                    )
-           
+                    (
+                        nombre,
+                        telefono,
+                        correo_electronico,
+                        tipo,
+                        empresa,
+                        cargo,
+                        etiquetas,
+                    ),
+                )
+
             self.conexion.commit()
 
     def comprobar_si_un_contacto_existe(self, nombre):
@@ -405,38 +405,45 @@ class Agenda:
     def descargar_datos(self):
         lista_reconstituida = []
         try:
-            with open("Datos.json", "r", encoding="utf-8") as archivo:
-                datos_descargados = json.load(archivo)
-                for diccionario in datos_descargados:
-                    nombre = diccionario["nombre"]
-                    telefono = diccionario["telefono"]
-                    correo = diccionario["correo_electronico"]
-                    empresa = diccionario.get("empresa", "-")
-                    cargo = diccionario.get("cargo", "-")
-                    cumpleaños = diccionario.get("cumpleaños", "-")
-                    parentesco = diccionario.get("parentesco", "-")
-                    etiquetas = diccionario.get("etiquetas", [])
+            self.conexion = sqlite3.connect("agenda.db")
+            self.cursor = self.conexion.cursor()
+            self.cursor.execute("SELECT * FROM Contactos_Personales")
+            filas = self.cursor.fetchall()
+            for fila in filas:
+                nombre = fila["nombre"]
+                telefono = fila["telefono"]
+                correo = fila["correo_electronico"]
+                cumpleaños = fila.get("cumpleaños")
+                parentesco = fila.get("parentesco")
+                etiquetas = fila.get("etiquetas", [])
+                fecha_del_cumpleaños = datetime.strptime(
+                cumpleaños + "/2000", "%d/%m/%Y"
+            ).date()
+                nuevo_contacto_personal = ContactoPersonal(
+                nombre, telefono, correo, fecha_del_cumpleaños, parentesco
+            )
+                nuevo_contacto_personal.etiquetas = etiquetas
+                lista_reconstituida.append(nuevo_contacto_personal)
+                
+            self.cursor.execute("SELECT * FROM Contactos_Laborales")
+            filas = self.cursor.fetchall()
+            for fila in filas:
+                nombre = fila["nombre"]
+                telefono = fila["telefono"]
+                correo = fila["correo_electronico"]
+                empresa = fila["empresa"]
+                cargo = fila["parentesco"]
+                etiquetas = fila.get("etiquetas", [])
+                nuevo_contacto_laboral = ContactoLaboral(
+                nombre, telefono, correo, empresa, cargo
+            )
+                nuevo_contacto_laboral.etiquetas = etiquetas
+                lista_reconstituida.append(nuevo_contacto_laboral)
 
-                    if diccionario["Tipo"] == "ContactoLaboral":
-                        nuevo_contacto = ContactoLaboral(
-                            nombre, telefono, correo, empresa, cargo
-                        )
-                        nuevo_contacto.etiquetas = etiquetas
-                        lista_reconstituida.append(nuevo_contacto)
-
-                    else:
-                        fecha_del_cumpleaños = datetime.strptime(
-                            cumpleaños + "/2000", "%d/%m/%Y"
-                        ).date()
-                        nuevo_contacto_personal = ContactoPersonal(
-                            nombre, telefono, correo, fecha_del_cumpleaños, parentesco
-                        )
-                        nuevo_contacto_personal.etiquetas = etiquetas
-                        lista_reconstituida.append(nuevo_contacto_personal)
-                return lista_reconstituida
+            return lista_reconstituida
 
         except (KeyError, TypeError, ValueError):
-            shutil.copy("Datos.json", "Datos.back")
+            shutil.copy("Agenda.db", "Datos.back")
             print(
                 "\nLos datos están corruptos. Se guardó una copia de seguridad en Datos.back"
             )
