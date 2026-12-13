@@ -448,9 +448,6 @@ class Agenda:
                 "\nLos datos están corruptos. Se guardó una copia de seguridad en Datos.back"
             )
             return []
-        except FileNotFoundError:
-            print("\nNo existen datos previos. Se creará una nueva lista de contactos")
-            return []
 
     def revisar_cumpleaños(self):
         for contacto in self.lista_de_contactos:
