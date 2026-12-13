@@ -137,6 +137,7 @@ class Agenda:
                         etiquetas,
                     ),
                 )
+                self.conexion.commit()
             elif tipo == ContactoLaboral:
                 cargo = contacto.cargo
                 empresa = contacto.empresa
@@ -167,8 +168,8 @@ class Agenda:
                         etiquetas,
                     ),
                 )
-
-            self.conexion.commit()
+                self.conexion.commit()
+            
 
     def comprobar_si_un_contacto_existe(self, nombre):
         for c in self.lista_de_contactos:
@@ -406,6 +407,7 @@ class Agenda:
         lista_reconstituida = []
         try:
             self.conexion = sqlite3.connect("agenda.db")
+            self.conexion.row_factory = sqlite3.Row
             self.cursor = self.conexion.cursor()
             self.cursor.execute("SELECT * FROM Contactos_Personales")
             filas = self.cursor.fetchall()

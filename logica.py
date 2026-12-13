@@ -224,14 +224,14 @@ def gestionar_agregar_contactos(mi_agenda: Agenda):
     if comprobar_telefono_repetido:
         print("\nYa existe un contacto con ese número de teléfono")
         return
-    if opcion == 1:
+    elif opcion == 1:
         contacto = pedir_datos_del_contacto_familiar(nombre, telefono)
         mi_agenda.lista_de_contactos.append(contacto)
         retorno = pedir_opcion_añadir_etiqueta()
         mi_agenda.agregar_contacto(contacto, retorno)
         mi_agenda.guardar_en_db()
         print(f"\nContacto {contacto.nombre} agregado correctamente")
-    elif opcion == 2:
+    else:
         contacto = pedir_datos_del_contacto_laboral(nombre, telefono)
         mi_agenda.lista_de_contactos.append(contacto)
         retorno = pedir_opcion_añadir_etiqueta()
