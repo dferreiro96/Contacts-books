@@ -225,12 +225,13 @@ def devolver_telefono(mi_agenda):
         return None
     return telefono
 
+
 def opcion_1(mi_agenda):
     nombre = devolver_nombre(mi_agenda)
     if nombre == None:
         return False
     telefono = devolver_telefono(mi_agenda)
-    if telefono == None: 
+    if telefono == None:
         return False
     contacto = pedir_datos_del_contacto_familiar(nombre, telefono)
     mi_agenda.lista_de_contactos.append(contacto)
@@ -240,12 +241,13 @@ def opcion_1(mi_agenda):
     print(f"\nContacto {contacto.nombre} agregado correctamente")
     return True
 
+
 def opcion_2(mi_agenda):
     nombre = devolver_nombre(mi_agenda)
     if nombre == None:
         return False
     telefono = devolver_telefono(mi_agenda)
-    if telefono == None: 
+    if telefono == None:
         return False
     contacto = pedir_datos_del_contacto_laboral(nombre, telefono)
     mi_agenda.lista_de_contactos.append(contacto)
@@ -259,12 +261,12 @@ def opcion_2(mi_agenda):
 def gestionar_agregar_contactos(mi_agenda: Agenda):
     menu_tipo_de_contacto()
     opcion = pedir_opcion([1, 2, 3])
-    if opcion == 3:
-        return
-    elif opcion == 1:
-        opcion_1(mi_agenda)   
+    if opcion == 1:
+        opcion_1(mi_agenda)
+    elif opcion == 2:
+        opcion_2(mi_agenda)
     else:
-       opcion_2(mi_agenda)
+        return
 
 
 def gestionar_eliminar_contacto(mi_agenda: Agenda):
