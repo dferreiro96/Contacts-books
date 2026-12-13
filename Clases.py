@@ -44,12 +44,6 @@ class ContactoPersonal(Contacto):
         )
         return f"Nombre: {self.nombre}. Teléfono: {self.telefono}. Dirección de correo electrónica: {self.correo_electronico}. Fecha de cumpleaños: {cumpleaños_formateado}. Parentesco: {self.parentesco}. Etiquetas: {etiquetas_formateadas}"
 
-
-    def devolver_tipo(self):
-        tipo = self.__class__.__name__
-        return tipo
-    
-    
     def es_el_cumple(self):
         hoy = date.today()
         return hoy.day == self.cumpleaños.day and hoy.month == self.cumpleaños.month
@@ -66,11 +60,7 @@ class ContactoLaboral(Contacto):
             ", ".join(self.etiquetas) if self.etiquetas else "Ninguna"
         )
         return f"Nombre: {self.nombre}. Teléfono: {self.telefono}. Dirección de correo electrónica: {self.correo_electronico}. Empresa: {self.empresa}. Cargo: {self.cargo}. Etiquetas: {etiquetas_formateadas}"
-    
-    
-    def devolver_tipo(self):
-        tipo = self.__class__.__name__
-        return tipo
+
 
 class Agenda:
     def __init__(self):
@@ -95,14 +85,12 @@ class Agenda:
                             )
                             """)
 
-        
-        
     def guardar_en_db(self):
         for contacto in self.lista_de_contactos:
             nombre = contacto.nombre
             telefono = contacto.telefono
             correo_electronico = contacto.correo_electronico
-            tipo = contacto.devoler_tipo()
+            tipo = contacto.devolver_tipo()
             etiquetas = ",".join(contacto.etiquetas)
             parentesco = contacto.parentesco
             cumpleaños = None
@@ -114,7 +102,8 @@ class Agenda:
             else:
                 cargo = contacto.cargo
                 empresa = contacto.empresa
-            self.cursor.execute(""""
+            self.cursor.execute(
+                """"
                                 INSERT INTO Contactos(
                                 nombre, 
                                 telefono,
@@ -135,9 +124,21 @@ class Agenda:
                                 empresa=excluded.empresa,
                                 cargo=excluded.cargo,
                                 etiquetas=excluded.etiquetas
-                                            """, (nombre, telefono, correo_electronico, tipo, parentesco, cumpleaños, cargo, empresa, etiquetas))
+                                            """,
+                (
+                    nombre,
+                    telefono,
+                    correo_electronico,
+                    tipo,
+                    parentesco,
+                    cumpleaños,
+                    cargo,
+                    empresa,
+                    etiquetas,
+                ),
+            )
         self.conexion.commit()
-        
+
     def comprobar_si_un_contacto_existe(self, nombre):
         for c in self.lista_de_contactos:
             if c.nombre == nombre:
@@ -165,7 +166,6 @@ class Agenda:
         if retorno:
             etiqueta = pedir_etiqueta()
             contacto.añadir_etiqueta(etiqueta)
-
 
     def añadir_etiqueta(self, nombre, etiqueta):
         for c in self.lista_de_contactos:
@@ -261,7 +261,7 @@ class Agenda:
         print("\nLa lista de contactos es la siguiente: \n")
         ordenados = sorted(self.lista_de_contactos, key=lambda x: x.nombre)
         for i, contacto in enumerate(ordenados, start=1):
-            print(f"\n{i}. {contacto}")  
+            print(f"\n{i}. {contacto}")
 
     def mostrar_contactos_laborales(self):
         contactos_laborales = []
