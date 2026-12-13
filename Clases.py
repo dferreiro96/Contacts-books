@@ -71,7 +71,7 @@ class Agenda:
 
     def crear_tabla_personal(self):
         self.cursor.execute("""
-                            CREATE TABLE IF NOT EXISTS ContactosPersonales(
+                            CREATE TABLE IF NOT EXISTS Contactos_Personales(
                                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                                 nombre TXT UNIQUE NOT NULL,
                                 telefono TXT NOT NULL,
@@ -84,7 +84,7 @@ class Agenda:
                             """)
     def crear_tabla_laboral(self):
             self.cursor.execute("""
-                                CREATE TABLE IF NOT EXISTS ContactosPersonales(
+                                CREATE TABLE IF NOT EXISTS Contactos_Laborales(
                                     id INTEGER PRIMARY KEY AUTOINCREMENT,
                                     nombre TXT UNIQUE NOT NULL,
                                     telefono TXT NOT NULL,
@@ -99,56 +99,74 @@ class Agenda:
 
     def guardar_en_db(self):
         for contacto in self.lista_de_contactos:
+            tipo = contacto.devolver_tipo()
             nombre = contacto.nombre
             telefono = contacto.telefono
             correo_electronico = contacto.correo_electronico
-            tipo = contacto.devolver_tipo()
             etiquetas = ",".join(contacto.etiquetas)
-            parentesco = contacto.parentesco
-            cumpleaños = None
-            empresa = None
-            cargo = None
             if tipo == ContactoPersonal:
-                cumpleaños = contacto.cumpleaños
                 parentesco = contacto.parentesco
+                cumpleaños = contacto.cumpleaños
+                self.cursor.execute(
+                                """"
+                                    INSERT INTO Contactos_Personales(
+                                    nombre, 
+                                    telefono,
+                                    correo_electronico, 
+                                    tipo,
+                                    parentesco, 
+                                    cumpleaños,
+                                    etiquetas
+                                    ) VALUES (?,?,?,?,?,?,?) 
+                                    ON CONFLICT(nombre) DO UPDATE SET
+                                    telefono=excluded.telefono,
+                                    correo_electronico=excluded.correo_electronico,
+                                    tipo=excluded.tipo,
+                                    cumpleaños=excluded.cumpleaños,
+                                    parentesco=excluded.parentesco,
+                                    etiquetas=excluded.etiquetas
+                                                """,
+                                (
+                                    nombre,
+                                    telefono,
+                                    correo_electronico,
+                                    tipo,
+                                    parentesco,
+                                    cumpleaños,
+                                    etiquetas,
+                                ),
+                            )
             else:
                 cargo = contacto.cargo
                 empresa = contacto.empresa
-            self.cursor.execute(
-                """"
-                                INSERT INTO Contactos(
-                                nombre, 
-                                telefono,
-                                correo_electronico, 
-                                tipo,
-                                parentesco, 
-                                cumpleaños,
-                                empresa,
-                                cargo,
-                                etiquetas
-                                ) VALUES (?,?,?,?,?,?,?,?,?) 
-                                ON CONFLICT(nombre) DO UPDATE SET
-                                telefono=excluded.telefono,
-                                correo_electronico=excluded.correo_electronico,
-                                tipo=excluded.tipo,
-                                cumpleaños=excluded.cumpleaños,
-                                parentesco=excluded.parentesco,
-                                empresa=excluded.empresa,
-                                cargo=excluded.cargo,
-                                etiquetas=excluded.etiquetas
-                                            """,
-                (
-                    nombre,
-                    telefono,
-                    correo_electronico,
-                    tipo,
-                    parentesco,
-                    cumpleaños,
-                    cargo,
-                    empresa,
-                    etiquetas,
-                ),
-            )
+                self.cursor.execute(
+                        """"
+                            INSERT INTO Contactos_Laborales(
+                            nombre, 
+                            telefono,
+                            correo_electronico, 
+                            tipo,
+                            etiquetas
+                            ) VALUES (?,?,?,?,?) 
+                            ON CONFLICT(nombre) DO UPDATE SET
+                            telefono=excluded.telefono,
+                            correo_electronico=excluded.correo_electronico,
+                            tipo=excluded.tipo,
+                            empresa=excluded.empresa,
+                            cargo=excluded.cargo,
+                            etiquetas=excluded.etiquetas
+                                        """,
+                        (
+                            nombre,
+                            telefono,
+                            correo_electronico,
+                            tipo,
+                            empresa,
+                            cargo,
+                            etiquetas,
+                        ),
+                    )
+           
         self.conexion.commit()
 
     def comprobar_si_un_contacto_existe(self, nombre):
