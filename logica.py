@@ -233,8 +233,10 @@ def gestionar_agregar_contactos(mi_agenda: Agenda):
         print(f"\nContacto {contacto.nombre} agregado correctamente")
     elif opcion == 2:
         contacto = pedir_datos_del_contacto_laboral(nombre, telefono)
-        mi_agenda.agregar_contacto(contacto)
-        mi_agenda.guardar_json()
+        mi_agenda.lista_de_contactos.append(contacto)
+        retorno = pedir_opcion_añadir_etiqueta()
+        mi_agenda.agregar_contacto(contacto, retorno)
+        mi_agenda.guardar_en_db()
         print(f"\nContacto {contacto.nombre} agregado correctamente")
 
 
