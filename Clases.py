@@ -44,6 +44,12 @@ class ContactoPersonal(Contacto):
         )
         return f"Nombre: {self.nombre}. Teléfono: {self.telefono}. Dirección de correo electrónica: {self.correo_electronico}. Fecha de cumpleaños: {cumpleaños_formateado}. Parentesco: {self.parentesco}. Etiquetas: {etiquetas_formateadas}"
 
+
+    def devolver_tipo(self):
+        tipo = self.__class__.__name__
+        return tipo
+    
+    
     def es_el_cumple(self):
         hoy = date.today()
         return hoy.day == self.cumpleaños.day and hoy.month == self.cumpleaños.month
@@ -60,7 +66,11 @@ class ContactoLaboral(Contacto):
             ", ".join(self.etiquetas) if self.etiquetas else "Ninguna"
         )
         return f"Nombre: {self.nombre}. Teléfono: {self.telefono}. Dirección de correo electrónica: {self.correo_electronico}. Empresa: {self.empresa}. Cargo: {self.cargo}. Etiquetas: {etiquetas_formateadas}"
-
+    
+    
+    def devolver_tipo(self):
+        tipo = self.__class__.__name__
+        return tipo
 
 class Agenda:
     def __init__(self):
