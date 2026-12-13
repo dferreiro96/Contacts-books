@@ -39,6 +39,7 @@ def editar_etiquetas(mi_agenda: Agenda, nombre):
     else:
         print("\nContacto no existe")
 
+
 def tiene_etiquetas(mi_agenda: Agenda, nombre):
     print(f"\nEtiquetas actuales de {nombre}\n")
     etiquetas = mi_agenda.mostrar_etiquetas_de_un_contacto(nombre)
@@ -62,7 +63,6 @@ def no_tiene_etiquetas(mi_agenda: Agenda, nombre):
             print(f"\nSe ha añadido la etiqueta al contacto {nombre}")
             print("\nEtiquetas del contacto\n")
             mi_agenda.mostrar_etiquetas_de_un_contacto(nombre)
-        
 
 
 def eliminar_etiquetas(mi_agenda: Agenda, nombre):
@@ -74,7 +74,6 @@ def eliminar_etiquetas(mi_agenda: Agenda, nombre):
     print(f"\nHa eliminado la etiqueta '{eliminado}' del contacto {nombre}")
     print(f"\nEtiquetas actuales de {nombre}\n")
     mi_agenda.mostrar_etiquetas_de_un_contacto(nombre)
-    
 
 
 def modificar_fecha_de_cumpleaños(mi_agenda: Agenda, nombre):
@@ -207,6 +206,7 @@ def gestionar_mostrar_contactos(mi_agenda: Agenda):
         else:
             return
 
+
 def devolver_nombre(mi_agenda):
     nombre = pedir_nombre()
     comprobar_nombre_repetido = mi_agenda.comprobar_nombre(nombre)
@@ -214,6 +214,7 @@ def devolver_nombre(mi_agenda):
         print("\nYa existe un contacto con ese nombre")
         return None
     return nombre
+
 
 def devolver_telefono(mi_agenda):
     telefono = pedir_telefono()
@@ -224,30 +225,46 @@ def devolver_telefono(mi_agenda):
         return None
     return telefono
 
-def datos_generales(mi_agenda):
-    
-   
+def opcion_1(mi_agenda):
+    nombre = devolver_nombre(mi_agenda)
+    if nombre == None:
+        return False
+    telefono = devolver_telefono(mi_agenda)
+    if telefono == None: 
+        return False
+    contacto = pedir_datos_del_contacto_familiar(nombre, telefono)
+    mi_agenda.lista_de_contactos.append(contacto)
+    retorno = pedir_opcion_añadir_etiqueta()
+    mi_agenda.agregar_contacto(contacto, retorno)
+    mi_agenda.guardar_en_db()
+    print(f"\nContacto {contacto.nombre} agregado correctamente")
+    return True
+
+def opcion_2(mi_agenda):
+    nombre = devolver_nombre(mi_agenda)
+    if nombre == None:
+        return False
+    telefono = devolver_telefono(mi_agenda)
+    if telefono == None: 
+        return False
+    contacto = pedir_datos_del_contacto_laboral(nombre, telefono)
+    mi_agenda.lista_de_contactos.append(contacto)
+    retorno = pedir_opcion_añadir_etiqueta()
+    mi_agenda.agregar_contacto(contacto, retorno)
+    mi_agenda.guardar_en_db()
+    print(f"\nContacto {contacto.nombre} agregado correctamente")
+    return True
+
 
 def gestionar_agregar_contactos(mi_agenda: Agenda):
     menu_tipo_de_contacto()
     opcion = pedir_opcion([1, 2, 3])
     if opcion == 3:
         return
-
     elif opcion == 1:
-        contacto = pedir_datos_del_contacto_familiar(nombre, telefono)
-        mi_agenda.lista_de_contactos.append(contacto)
-        retorno = pedir_opcion_añadir_etiqueta()
-        mi_agenda.agregar_contacto(contacto, retorno)
-        mi_agenda.guardar_en_db()
-        print(f"\nContacto {contacto.nombre} agregado correctamente")
+        opcion_1(mi_agenda)   
     else:
-        contacto = pedir_datos_del_contacto_laboral(nombre, telefono)
-        mi_agenda.lista_de_contactos.append(contacto)
-        retorno = pedir_opcion_añadir_etiqueta()
-        mi_agenda.agregar_contacto(contacto, retorno)
-        mi_agenda.guardar_en_db()
-        print(f"\nContacto {contacto.nombre} agregado correctamente")
+       opcion_2(mi_agenda)
 
 
 def gestionar_eliminar_contacto(mi_agenda: Agenda):
@@ -258,8 +275,8 @@ def gestionar_eliminar_contacto(mi_agenda: Agenda):
         contacto = mi_agenda.comprobar_si_un_contacto_existe(nombre)
         if contacto is not None:
             retorno = confirmacion_borrar_contactos(
-            "\n¿Está seguro que desea eliminar el contacto (s/n)?: "
-        )
+                "\n¿Está seguro que desea eliminar el contacto (s/n)?: "
+            )
             eliminado = mi_agenda.eliminar_contactos_por_nombre(contacto, retorno)
             if eliminado:
                 print(f"\nSe ha eliminado el contacto {contacto.nombre}")
