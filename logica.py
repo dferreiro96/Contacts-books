@@ -317,12 +317,11 @@ def gestionar_exportacion_a_csv(mi_agenda: Agenda):
 
 
 def pedir_datos_del_contacto_familiar(nombre, telefono):
-    telefono_formateado = formatear_numero_de_telefono(telefono)
     parentesco = pedir_parentesco()
     cumpleaños = pedir_fecha_cumple()
     correo = pedir_correo_electronico()
     mi_contacto_familiar = ContactoPersonal(
-        nombre, telefono_formateado, correo, cumpleaños, parentesco
+        nombre, telefono, correo, cumpleaños, parentesco
     )
     return mi_contacto_familiar
 
