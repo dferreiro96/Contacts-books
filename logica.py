@@ -215,14 +215,18 @@ def devolver_nombre(mi_agenda):
         return None
     return nombre
 
-def datos_generales(mi_agenda):
-    
+def devolver_telefono(mi_agenda):
     telefono = pedir_telefono()
     telefono_format = formatear_numero_de_telefono(telefono)
     comprobar_telefono_repetido = mi_agenda.comprobar_telefono(telefono_format)
     if comprobar_telefono_repetido:
         print("\nYa existe un contacto con ese número de teléfono")
-        return
+        return None
+    return telefono
+
+def datos_generales(mi_agenda):
+    
+   
 
 def gestionar_agregar_contactos(mi_agenda: Agenda):
     menu_tipo_de_contacto()
