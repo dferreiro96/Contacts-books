@@ -67,6 +67,7 @@ class Agenda:
         self.conexion = sqlite3.connect("agenda.db")
         self.cursor = self.conexion.cursor()
         self.crear_tabla_personal()
+        self.crear_tabla_laboral()
         self.lista_de_contactos = self.descargar_datos()
 
     def crear_tabla_personal(self):
@@ -136,7 +137,7 @@ class Agenda:
                                     etiquetas,
                                 ),
                             )
-            else:
+            elif tipo == ContactoLaboral:
                 cargo = contacto.cargo
                 empresa = contacto.empresa
                 self.cursor.execute(
@@ -167,7 +168,7 @@ class Agenda:
                         ),
                     )
            
-        self.conexion.commit()
+            self.conexion.commit()
 
     def comprobar_si_un_contacto_existe(self, nombre):
         for c in self.lista_de_contactos:
