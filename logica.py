@@ -207,23 +207,29 @@ def gestionar_mostrar_contactos(mi_agenda: Agenda):
         else:
             return
 
-
-def gestionar_agregar_contactos(mi_agenda: Agenda):
-    menu_tipo_de_contacto()
-    opcion = pedir_opcion([1, 2, 3])
-    if opcion == 3:
-        return
+def devolver_nombre(mi_agenda):
     nombre = pedir_nombre()
     comprobar_nombre_repetido = mi_agenda.comprobar_nombre(nombre)
     if comprobar_nombre_repetido:
         print("\nYa existe un contacto con ese nombre")
-        return
+        return None
+    return nombre
+
+def datos_generales(mi_agenda):
+    
     telefono = pedir_telefono()
     telefono_format = formatear_numero_de_telefono(telefono)
     comprobar_telefono_repetido = mi_agenda.comprobar_telefono(telefono_format)
     if comprobar_telefono_repetido:
         print("\nYa existe un contacto con ese número de teléfono")
         return
+
+def gestionar_agregar_contactos(mi_agenda: Agenda):
+    menu_tipo_de_contacto()
+    opcion = pedir_opcion([1, 2, 3])
+    if opcion == 3:
+        return
+
     elif opcion == 1:
         contacto = pedir_datos_del_contacto_familiar(nombre, telefono)
         mi_agenda.lista_de_contactos.append(contacto)
