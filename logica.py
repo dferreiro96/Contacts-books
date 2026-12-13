@@ -223,7 +223,7 @@ def devolver_telefono(mi_agenda):
     if comprobar_telefono_repetido:
         print("\nYa existe un contacto con ese número de teléfono")
         return None
-    return telefono
+    return telefono_format
 
 
 def opcion_1(mi_agenda):
@@ -328,11 +328,10 @@ def pedir_datos_del_contacto_familiar(nombre, telefono):
 
 
 def pedir_datos_del_contacto_laboral(nombre, telefono):
-    telefono_formateado = formatear_numero_de_telefono(telefono)
     empresa = pedir_empresa()
     cargo = pedir_cargo()
     correo = pedir_correo_electronico()
     mi_contacto_laboral = ContactoLaboral(
-        nombre, telefono_formateado, correo, empresa, cargo
+        nombre, telefono, correo, empresa, cargo
     )
     return mi_contacto_laboral
