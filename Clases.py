@@ -66,24 +66,36 @@ class Agenda:
     def __init__(self):
         self.conexion = sqlite3.connect("agenda.db")
         self.cursor = self.conexion.cursor()
-        self.crear_tabla()
+        self.crear_tabla_personal()
         self.lista_de_contactos = self.descargar_datos()
 
-    def crear_tabla(self):
+    def crear_tabla_personal(self):
         self.cursor.execute("""
-                            CREATE TABLE IF NOT EXISTS Contactos(
+                            CREATE TABLE IF NOT EXISTS ContactosPersonales(
                                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                                 nombre TXT UNIQUE NOT NULL,
                                 telefono TXT NOT NULL,
                                 correo_electronico TXT UNIQUE NOT NULL,
                                 tipo TXT NOT NULL,
                                 cumpleaños TXT,
-                                parentestco TXT,
-                                empresa TXT,
-                                cargo TXT,
+                                parentesco TXT,
                                 etiquetas TXT
                             )
                             """)
+    def crear_tabla_laboral(self):
+            self.cursor.execute("""
+                                CREATE TABLE IF NOT EXISTS ContactosPersonales(
+                                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                                    nombre TXT UNIQUE NOT NULL,
+                                    telefono TXT NOT NULL,
+                                    correo_electronico TXT UNIQUE NOT NULL,
+                                    tipo TXT NOT NULL,
+                                    empresa TXT,
+                                    cargo TXT,
+                                    etiquetas TXT
+                                )
+                                """)
+        
 
     def guardar_en_db(self):
         for contacto in self.lista_de_contactos:
