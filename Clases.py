@@ -75,7 +75,7 @@ class Agenda:
                             CREATE TABLE IF NOT EXISTS Contactos_Personales(
                                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                                 nombre TXT UNIQUE NOT NULL,
-                                telefono TXT NOT NULL,
+                                telefono TXT UNIQUE NOT NULL,
                                 correo_electronico TXT UNIQUE NOT NULL,
                                 cumpleaños TXT,
                                 parentesco TXT,
@@ -88,7 +88,7 @@ class Agenda:
                                 CREATE TABLE IF NOT EXISTS Contactos_Laborales(
                                     id INTEGER PRIMARY KEY AUTOINCREMENT,
                                     nombre TXT UNIQUE NOT NULL,
-                                    telefono TXT NOT NULL,
+                                    telefono TXT UNIQUE NOT NULL,
                                     correo_electronico TXT UNIQUE NOT NULL,
                                     empresa TXT,
                                     cargo TXT,
