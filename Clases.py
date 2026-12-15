@@ -114,17 +114,15 @@ class Agenda:
                                     nombre, 
                                     telefono,
                                     correo_electronico, 
-                                    tipo,
                                     parentesco, 
                                     cumpleaños,
                                     etiquetas
-                                    ) VALUES (?,?,?,?,?,?,?) 
+                                    ) VALUES (?,?,?,?,?,?) 
                                                 """,
                     (
                         nombre,
                         telefono,
                         correo_electronico,
-                        tipo,
                         parentesco,
                         cumpleaños,
                         etiquetas,
@@ -140,17 +138,15 @@ class Agenda:
                             nombre, 
                             telefono,
                             correo_electronico, 
-                            tipo,
                             cargo,
                             empresa,
                             etiquetas
-                            ) VALUES (?,?,?,?,?,?,?) 
+                            ) VALUES (?,?,?,?,?,?) 
                                         """,
                     (
                         nombre,
                         telefono,
                         correo_electronico,
-                        tipo,
                         empresa,
                         cargo,
                         etiquetas,
