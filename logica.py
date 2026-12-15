@@ -337,39 +337,3 @@ def pedir_datos_del_contacto_laboral(nombre, telefono):
     return mi_contacto_laboral
 
 
-def descargar_contacto_personal(mi_agenda, lista_reconstituida):
-    mi_agenda.cursor.execute("SELECT * FROM Contactos_Personales")
-    filas = mi_agenda.cursor.fetchall()
-    for fila in filas:
-        nombre = fila["nombre"]
-        telefono = fila["telefono"]
-        correo = fila["correo_electronico"]
-        cumpleaños = fila["cumpleaños"]
-        parentesco = fila["parentesco"]
-        etiquetas = fila["etiquetas"] if fila["etiquetas"] else []
-        fecha_del_cumpleaños = datetime.strptime(
-            cumpleaños + "/2000", "%d/%m/%Y"
-        ).date()
-        nuevo_contacto_personal = ContactoPersonal(
-            nombre, telefono, correo, fecha_del_cumpleaños, parentesco
-        )
-        nuevo_contacto_personal.etiquetas = etiquetas
-        lista_reconstituida.append(nuevo_contacto_personal)
-        return lista_reconstituida
-
-def descargar_contacto_laboral(mi_agenda, lista_reconstituida):
-    mi_agenda.cursor.execute("SELECT * FROM Contactos_Laborales")
-    filas = mi_agenda.cursor.fetchall()
-    for fila in filas:
-        nombre = fila["nombre"]
-        telefono = fila["telefono"]
-        correo = fila["correo_electronico"]
-        empresa = fila["empresa"]
-        cargo = fila["cargo"]
-        etiquetas = fila["etiquetas"] if fila["etiquetas"] else []
-        nuevo_contacto_laboral = ContactoLaboral(
-            nombre, telefono, correo, empresa, cargo
-        )
-        nuevo_contacto_laboral.etiquetas = etiquetas
-        lista_reconstituida.append(nuevo_contacto_laboral)
-        return lista_reconstituida

@@ -9,7 +9,6 @@ from utilidades import (
     pedir_etiqueta,
     pedir_fecha_cumple,
 )
-from logica import descargar_contacto_personal, descargar_contacto_laboral
 
 
 class Contacto:
@@ -70,7 +69,7 @@ class Agenda:
         self.cursor = self.conexion.cursor()
         self.crear_tabla_personal()
         self.crear_tabla_laboral()
-        self.lista_de_contactos = self.descargar_datos()
+        self.lista_de_contactos = self.descargar_datos(mi_agenda)
 
     def crear_tabla_personal(self):
         self.cursor.execute("""
@@ -386,20 +385,57 @@ class Agenda:
         except PermissionError:
             return False
 
-    def descargar_datos(self, mi_agenda):
+    def descargar_contacto_personal(self, lista_reconstituida):
+        self.cursor.execute("SELECT * FROM Contactos_Personales")
+        filas = self.cursor.fetchall()
+        for fila in filas:
+            nombre = fila["nombre"]
+            telefono = fila["telefono"]
+            correo = fila["correo_electronico"]
+            cumpleaños = fila["cumpleaños"]
+            parentesco = fila["parentesco"]
+            etiquetas = fila["etiquetas"] if fila["etiquetas"] else []
+            fecha_del_cumpleaños = datetime.strptime(
+                cumpleaños + "/2000", "%d/%m/%Y"
+            ).date()
+            nuevo_contacto_personal = ContactoPersonal(
+                nombre, telefono, correo, fecha_del_cumpleaños, parentesco
+            )
+            nuevo_contacto_personal.etiquetas = etiquetas
+            lista_reconstituida.append(nuevo_contacto_personal)
+            return lista_reconstituida
+
+    def descargar_contacto_laboral(self, lista_reconstituida):
+        self.cursor.execute("SELECT * FROM Contactos_Laborales")
+        filas = self.cursor.fetchall()
+        for fila in filas:
+            nombre = fila["nombre"]
+            telefono = fila["telefono"]
+            correo = fila["correo_electronico"]
+            empresa = fila["empresa"]
+            cargo = fila["cargo"]
+            etiquetas = fila["etiquetas"] if fila["etiquetas"] else []
+            nuevo_contacto_laboral = ContactoLaboral(
+                nombre, telefono, correo, empresa, cargo
+            )
+            nuevo_contacto_laboral.etiquetas = etiquetas
+            lista_reconstituida.append(nuevo_contacto_laboral)
+            return lista_reconstituida
+
+    def descargar_datos(self):
         lista_reconstituida = []
         try:
-            lista_reconstituida = descargar_contacto_personal(mi_agenda, lista_reconstituida)
-            lista_reconstituida = descargar_contacto_laboral(mi_agenda, lista_reconstituida)
+            lista_reconstituida = self.descargar_contacto_personal(lista_reconstituida)
+            lista_reconstituida = self.descargar_contacto_laboral(lista_reconstituida)
             return lista_reconstituida
-        
+
         except (KeyError, TypeError, ValueError):
             shutil.copy("Agenda.db", "Datos.back")
             print(
                 "\nLos datos están corruptos. Se guardó una copia de seguridad en Datos.back"
             )
             return []
-        
+
         except FileNotFoundError:
             print("\nNo existen datos previos. Se creará una nueva base de datos")
             return []
