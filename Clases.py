@@ -108,8 +108,7 @@ class Agenda:
             if tipo == "ContactoPersonal":
                 parentesco = contacto.parentesco
                 cumpleaños = contacto.cumpleaños
-                self.cursor.execute(
-                    """"
+                self.cursor.execute("""
                                     INSERT INTO Contactos_Personales(
                                     nombre, 
                                     telefono,
@@ -120,29 +119,31 @@ class Agenda:
                                     etiquetas
                                     ) VALUES (?,?,?,?,?,?,?) 
                                                 """,
-                    (
-                        nombre,
+                    
+                        (nombre,
                         telefono,
                         correo_electronico,
                         tipo,
                         parentesco,
                         cumpleaños,
-                        etiquetas,
-                    ),
-                )
+                        etiquetas
+                    ))
+                
 
             elif tipo == "ContactoLaboral":
                 cargo = contacto.cargo
                 empresa = contacto.empresa
                 self.cursor.execute(
-                    """"
+                    """
                             INSERT INTO Contactos_Laborales(
                             nombre, 
                             telefono,
                             correo_electronico, 
                             tipo,
+                            cargo,
+                            empresa,
                             etiquetas
-                            ) VALUES (?,?,?,?,?) 
+                            ) VALUES (?,?,?,?,?,?,?) 
                                         """,
                     (
                         nombre,

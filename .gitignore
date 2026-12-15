@@ -4,3 +4,4 @@ htmlcov/
 *.json
 .pytest_cache/
 .coverage
+.db
