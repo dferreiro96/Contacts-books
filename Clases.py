@@ -322,16 +322,6 @@ class Agenda:
                 etiquetas = contacto.etiquetas
                 return etiquetas
 
-    def convertir_a_diccionario(self):
-        lista_de_diccionarios = []
-        for contacto in self.lista_de_contactos:
-            diccionario = contacto.__dict__.copy()
-            diccionario["Tipo"] = contacto.devolver_tipo()
-            if isinstance(contacto, ContactoPersonal):
-                diccionario["cumpleaños"] = contacto.cumpleaños.strftime("%d/%m")
-            lista_de_diccionarios.append(diccionario)
-        return lista_de_diccionarios
-
 
     def exportar_csv(self):
         try:
