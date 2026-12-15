@@ -388,23 +388,7 @@ class Agenda:
     def descargar_datos(self):
         lista_reconstituida = []
         try:
-            self.cursor.execute("SELECT * FROM Contactos_Personales")
-            filas = self.cursor.fetchall()
-            for fila in filas:
-                nombre = fila["nombre"]
-                telefono = fila["telefono"]
-                correo = fila["correo_electronico"]
-                cumpleaños = fila["cumpleaños"]
-                parentesco = fila["parentesco"]
-                etiquetas = fila["etiquetas"] if fila["etiquetas"] else []
-                fecha_del_cumpleaños = datetime.strptime(
-                    cumpleaños + "/2000", "%d/%m/%Y"
-                ).date()
-                nuevo_contacto_personal = ContactoPersonal(
-                    nombre, telefono, correo, fecha_del_cumpleaños, parentesco
-                )
-                nuevo_contacto_personal.etiquetas = etiquetas
-                lista_reconstituida.append(nuevo_contacto_personal)
+            
 
             self.cursor.execute("SELECT * FROM Contactos_Laborales")
             filas = self.cursor.fetchall()
