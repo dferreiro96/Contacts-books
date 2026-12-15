@@ -400,7 +400,7 @@ class Agenda:
                 correo = fila["correo_electronico"]
                 cumpleaños = fila["cumpleaños"]
                 parentesco = fila["parentesco"]
-                etiquetas = fila["etiquetas"] if fila["etiqueta"] else []
+                etiquetas = fila["etiquetas"] if fila["etiquetas"] else []
                 fecha_del_cumpleaños = datetime.strptime(
                     cumpleaños + "/2000", "%d/%m/%Y"
                 ).date()
@@ -417,8 +417,8 @@ class Agenda:
                 telefono = fila["telefono"]
                 correo = fila["correo_electronico"]
                 empresa = fila["empresa"]
-                cargo = fila["parentesco"]
-                etiquetas = fila["etiquetas"] if fila["etiqueta"] else []
+                cargo = fila["cargo"]
+                etiquetas = fila["etiquetas"] if fila["etiquetas"] else []
                 nuevo_contacto_laboral = ContactoLaboral(
                     nombre, telefono, correo, empresa, cargo
                 )
