@@ -65,6 +65,7 @@ class ContactoLaboral(Contacto):
 class Agenda:
     def __init__(self):
         self.conexion = sqlite3.connect("agenda.db")
+        self.conexion.row_factory = sqlite3.Row
         self.cursor = self.conexion.cursor()
         self.crear_tabla_personal()
         self.crear_tabla_laboral()
@@ -387,9 +388,6 @@ class Agenda:
     def descargar_datos(self):
         lista_reconstituida = []
         try:
-            self.conexion = sqlite3.connect("agenda.db")
-            self.conexion.row_factory = sqlite3.Row
-            self.cursor = self.conexion.cursor()
             self.cursor.execute("SELECT * FROM Contactos_Personales")
             filas = self.cursor.fetchall()
             for fila in filas:
