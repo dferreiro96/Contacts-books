@@ -355,3 +355,21 @@ def descargar_contacto_personal(mi_agenda, lista_reconstituida):
         )
         nuevo_contacto_personal.etiquetas = etiquetas
         lista_reconstituida.append(nuevo_contacto_personal)
+        return lista_reconstituida
+
+def descargar_contacto_laboral(mi_agenda, lista_reconstituida):
+    mi_agenda.cursor.execute("SELECT * FROM Contactos_Laborales")
+    filas = mi_agenda.cursor.fetchall()
+    for fila in filas:
+        nombre = fila["nombre"]
+        telefono = fila["telefono"]
+        correo = fila["correo_electronico"]
+        empresa = fila["empresa"]
+        cargo = fila["cargo"]
+        etiquetas = fila["etiquetas"] if fila["etiquetas"] else []
+        nuevo_contacto_laboral = ContactoLaboral(
+            nombre, telefono, correo, empresa, cargo
+        )
+        nuevo_contacto_laboral.etiquetas = etiquetas
+        lista_reconstituida.append(nuevo_contacto_laboral)
+        return lista_reconstituida

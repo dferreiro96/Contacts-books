@@ -9,6 +9,7 @@ from utilidades import (
     pedir_etiqueta,
     pedir_fecha_cumple,
 )
+from logica import descargar_contacto_personal
 
 
 class Contacto:
@@ -385,25 +386,12 @@ class Agenda:
         except PermissionError:
             return False
 
-    def descargar_datos(self):
+    def descargar_datos(self, mi_agenda):
         lista_reconstituida = []
         try:
-            
+            lista_reconstituida = descargar_contacto_personal(mi_agenda, lista_reconstituida)
 
-            self.cursor.execute("SELECT * FROM Contactos_Laborales")
-            filas = self.cursor.fetchall()
-            for fila in filas:
-                nombre = fila["nombre"]
-                telefono = fila["telefono"]
-                correo = fila["correo_electronico"]
-                empresa = fila["empresa"]
-                cargo = fila["cargo"]
-                etiquetas = fila["etiquetas"] if fila["etiquetas"] else []
-                nuevo_contacto_laboral = ContactoLaboral(
-                    nombre, telefono, correo, empresa, cargo
-                )
-                nuevo_contacto_laboral.etiquetas = etiquetas
-                lista_reconstituida.append(nuevo_contacto_laboral)
+            
 
             return lista_reconstituida
 
