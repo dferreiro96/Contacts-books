@@ -237,7 +237,7 @@ def opcion_1(mi_agenda):
     mi_agenda.lista_de_contactos.append(contacto)
     retorno = pedir_opcion_añadir_etiqueta()
     mi_agenda.agregar_contacto(contacto, retorno)
-    mi_agenda.guardar_en_db()
+    mi_agenda.guardar_en_db(contacto)
     print(f"\nContacto {contacto.nombre} agregado correctamente")
     return True
 
@@ -253,7 +253,7 @@ def opcion_2(mi_agenda):
     mi_agenda.lista_de_contactos.append(contacto)
     retorno = pedir_opcion_añadir_etiqueta()
     mi_agenda.agregar_contacto(contacto, retorno)
-    mi_agenda.guardar_en_db()
+    mi_agenda.guardar_en_db(contacto)
     print(f"\nContacto {contacto.nombre} agregado correctamente")
     return True
 

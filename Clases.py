@@ -98,14 +98,14 @@ class Agenda:
                                 )
                                 """)
 
-    def guardar_en_db(self):
-        for contacto in self.lista_de_contactos:
+    def guardar_en_db(self, contacto):
+        if contacto in self.lista_de_contactos:
             tipo = contacto.devolver_tipo()
             nombre = contacto.nombre
             telefono = contacto.telefono
             correo_electronico = contacto.correo_electronico
             etiquetas = ",".join(contacto.etiquetas)
-            if tipo == ContactoPersonal:
+            if tipo == "ContactoPersonal":
                 parentesco = contacto.parentesco
                 cumpleaños = contacto.cumpleaños
                 self.cursor.execute(
@@ -119,13 +119,6 @@ class Agenda:
                                     cumpleaños,
                                     etiquetas
                                     ) VALUES (?,?,?,?,?,?,?) 
-                                    ON CONFLICT(nombre) DO UPDATE SET
-                                    telefono=excluded.telefono,
-                                    correo_electronico=excluded.correo_electronico,
-                                    tipo=excluded.tipo,
-                                    cumpleaños=excluded.cumpleaños,
-                                    parentesco=excluded.parentesco,
-                                    etiquetas=excluded.etiquetas
                                                 """,
                     (
                         nombre,
@@ -137,8 +130,8 @@ class Agenda:
                         etiquetas,
                     ),
                 )
-                self.conexion.commit()
-            elif tipo == ContactoLaboral:
+
+            elif tipo == "ContactoLaboral":
                 cargo = contacto.cargo
                 empresa = contacto.empresa
                 self.cursor.execute(
@@ -150,13 +143,6 @@ class Agenda:
                             tipo,
                             etiquetas
                             ) VALUES (?,?,?,?,?) 
-                            ON CONFLICT(nombre) DO UPDATE SET
-                            telefono=excluded.telefono,
-                            correo_electronico=excluded.correo_electronico,
-                            tipo=excluded.tipo,
-                            empresa=excluded.empresa,
-                            cargo=excluded.cargo,
-                            etiquetas=excluded.etiquetas
                                         """,
                     (
                         nombre,
@@ -168,7 +154,7 @@ class Agenda:
                         etiquetas,
                     ),
                 )
-                self.conexion.commit()
+            self.conexion.commit()
             
 
     def comprobar_si_un_contacto_existe(self, nombre):
