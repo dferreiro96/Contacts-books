@@ -138,8 +138,8 @@ class Agenda:
                             nombre, 
                             telefono,
                             correo_electronico, 
-                            cargo,
                             empresa,
+                            cargo,
                             etiquetas
                             ) VALUES (?,?,?,?,?,?) 
                                         """,
