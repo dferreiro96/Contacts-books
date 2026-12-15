@@ -108,7 +108,8 @@ class Agenda:
             if tipo == "ContactoPersonal":
                 parentesco = contacto.parentesco
                 cumpleaños = contacto.cumpleaños
-                self.cursor.execute("""
+                self.cursor.execute(
+                    """
                                     INSERT INTO Contactos_Personales(
                                     nombre, 
                                     telefono,
@@ -119,16 +120,16 @@ class Agenda:
                                     etiquetas
                                     ) VALUES (?,?,?,?,?,?,?) 
                                                 """,
-                    
-                        (nombre,
+                    (
+                        nombre,
                         telefono,
                         correo_electronico,
                         tipo,
                         parentesco,
                         cumpleaños,
-                        etiquetas
-                    ))
-                
+                        etiquetas,
+                    ),
+                )
 
             elif tipo == "ContactoLaboral":
                 cargo = contacto.cargo
@@ -156,7 +157,6 @@ class Agenda:
                     ),
                 )
             self.conexion.commit()
-            
 
     def comprobar_si_un_contacto_existe(self, nombre):
         for c in self.lista_de_contactos:
@@ -406,14 +406,14 @@ class Agenda:
                 parentesco = fila.get("parentesco")
                 etiquetas = fila.get("etiquetas", [])
                 fecha_del_cumpleaños = datetime.strptime(
-                cumpleaños + "/2000", "%d/%m/%Y"
-            ).date()
+                    cumpleaños + "/2000", "%d/%m/%Y"
+                ).date()
                 nuevo_contacto_personal = ContactoPersonal(
-                nombre, telefono, correo, fecha_del_cumpleaños, parentesco
-            )
+                    nombre, telefono, correo, fecha_del_cumpleaños, parentesco
+                )
                 nuevo_contacto_personal.etiquetas = etiquetas
                 lista_reconstituida.append(nuevo_contacto_personal)
-                
+
             self.cursor.execute("SELECT * FROM Contactos_Laborales")
             filas = self.cursor.fetchall()
             for fila in filas:
@@ -424,8 +424,8 @@ class Agenda:
                 cargo = fila["parentesco"]
                 etiquetas = fila.get("etiquetas", [])
                 nuevo_contacto_laboral = ContactoLaboral(
-                nombre, telefono, correo, empresa, cargo
-            )
+                    nombre, telefono, correo, empresa, cargo
+                )
                 nuevo_contacto_laboral.etiquetas = etiquetas
                 lista_reconstituida.append(nuevo_contacto_laboral)
 
