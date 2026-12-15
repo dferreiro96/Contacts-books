@@ -107,7 +107,7 @@ class Agenda:
             etiquetas = ",".join(contacto.etiquetas)
             if tipo == "ContactoPersonal":
                 parentesco = contacto.parentesco
-                cumpleaños = contacto.cumpleaños
+                cumpleaños = str(contacto.cumpleaños)
                 self.cursor.execute(
                     """
                                     INSERT INTO Contactos_Personales(
@@ -396,15 +396,13 @@ class Agenda:
             cumpleaños = fila["cumpleaños"]
             parentesco = fila["parentesco"]
             etiquetas = fila["etiquetas"] if fila["etiquetas"] else []
-            fecha_del_cumpleaños = datetime.strptime(
-                cumpleaños + "/2000", "%d/%m/%Y"
-            ).date()
+            fecha_valida = datetime.strptime(cumpleaños, "%Y-%m-%d").date()
             nuevo_contacto_personal = ContactoPersonal(
-                nombre, telefono, correo, fecha_del_cumpleaños, parentesco
+                nombre, telefono, correo, fecha_valida, parentesco
             )
             nuevo_contacto_personal.etiquetas = etiquetas
             lista_reconstituida.append(nuevo_contacto_personal)
-            return lista_reconstituida
+        return lista_reconstituida
 
     def descargar_contacto_laboral(self, lista_reconstituida):
         self.cursor.execute("SELECT * FROM Contactos_Laborales")
@@ -421,7 +419,7 @@ class Agenda:
             )
             nuevo_contacto_laboral.etiquetas = etiquetas
             lista_reconstituida.append(nuevo_contacto_laboral)
-            return lista_reconstituida
+        return lista_reconstituida
 
     def descargar_datos(self):
         lista_reconstituida = []
