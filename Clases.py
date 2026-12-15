@@ -9,7 +9,7 @@ from utilidades import (
     pedir_etiqueta,
     pedir_fecha_cumple,
 )
-from logica import descargar_contacto_personal
+from logica import descargar_contacto_personal, descargar_contacto_laboral
 
 
 class Contacto:
@@ -390,19 +390,19 @@ class Agenda:
         lista_reconstituida = []
         try:
             lista_reconstituida = descargar_contacto_personal(mi_agenda, lista_reconstituida)
-
-            
-
+            lista_reconstituida = descargar_contacto_laboral(mi_agenda, lista_reconstituida)
             return lista_reconstituida
-
+        
         except (KeyError, TypeError, ValueError):
             shutil.copy("Agenda.db", "Datos.back")
             print(
                 "\nLos datos están corruptos. Se guardó una copia de seguridad en Datos.back"
             )
             return []
+        
         except FileNotFoundError:
             print("\nNo existen datos previos. Se creará una nueva base de datos")
+            return []
 
     def revisar_cumpleaños(self):
         for contacto in self.lista_de_contactos:
