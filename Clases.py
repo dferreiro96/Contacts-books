@@ -1,7 +1,7 @@
-import sqlite3
 import csv
 import json
 import shutil
+import sqlite3
 from datetime import date, datetime
 
 from utilidades import (
@@ -67,9 +67,10 @@ class Agenda:
         self.conexion = sqlite3.connect("agenda.db")
         self.conexion.row_factory = sqlite3.Row
         self.cursor = self.conexion.cursor()
+        self.lista_de_contactos = self.descargar_datos()
         self.crear_tabla_personal()
         self.crear_tabla_laboral()
-        self.lista_de_contactos = self.descargar_datos(mi_agenda)
+        
 
     def crear_tabla_personal(self):
         self.cursor.execute("""
