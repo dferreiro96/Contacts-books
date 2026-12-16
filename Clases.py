@@ -430,8 +430,15 @@ class Agenda:
         return personales + laborales > 0
 
     def revisar_cumpleaños(self):
-        for contacto in self.lista_de_contactos:
-            if isinstance(contacto, ContactoPersonal) and contacto.es_el_cumple():
-                print(
-                    f"\nHoy es el cumpleaños de {contacto.nombre}. Envíale felicidades !!"
-                )
+        lista_de_cumpleañeros = []
+        self.cursor.execute("SELECT nombre, cumpleaños FROM Contactos_Personales")
+        filas = self.cursor.fetchall()
+        hoy = date.today()
+        for fila in filas:
+            if fila["cumpleaños"] == hoy:
+                lista_de_cumpleañeros.append(fila["nombre"])
+        print("\nHoy es el cumpleaños de: ")
+        for i, nombre in enumerate(lista_de_cumpleañeros, start=1):
+            print(f"{i}. {nombre}")
+        print("Envíale(s) felicidades !!")
+               
