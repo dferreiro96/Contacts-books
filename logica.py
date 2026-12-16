@@ -263,9 +263,9 @@ def gestionar_agregar_contactos(mi_agenda: Agenda):
     menu_tipo_de_contacto()
     opcion = pedir_opcion([1, 2, 3])
     if opcion == 1:
-        opcion_1(mi_agenda)
+        contacto_familiar(mi_agenda)
     elif opcion == 2:
-        opcion_2(mi_agenda)
+        contacto_laboral(mi_agenda)
     else:
         return
 
