@@ -69,7 +69,6 @@ class Agenda:
         self.cursor = self.conexion.cursor()
         self.crear_tabla_personal()
         self.crear_tabla_laboral()
-        self.lista_de_contactos = self.descargar_datos()
 
     def crear_tabla_personal(self):
         self.cursor.execute("""
