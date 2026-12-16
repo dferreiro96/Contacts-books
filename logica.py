@@ -227,7 +227,7 @@ def devolver_telefono(mi_agenda):
     return telefono_format
 
 
-def opcion_1(mi_agenda):
+def contacto_familiar(mi_agenda):
     nombre = devolver_nombre(mi_agenda)
     if nombre == None:
         return False
@@ -243,7 +243,7 @@ def opcion_1(mi_agenda):
     return True
 
 
-def opcion_2(mi_agenda):
+def contacto_laboral(mi_agenda):
     nombre = devolver_nombre(mi_agenda)
     if nombre == None:
         return False
