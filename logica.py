@@ -235,7 +235,6 @@ def contacto_familiar(mi_agenda):
     if telefono == None:
         return False
     contacto = pedir_datos_del_contacto_familiar(nombre, telefono)
-    mi_agenda.lista_de_contactos.append(contacto)
     retorno = pedir_opcion_añadir_etiqueta()
     mi_agenda.agregar_contacto(contacto, retorno)
     mi_agenda.guardar_en_db(contacto)

@@ -97,60 +97,60 @@ class Agenda:
                                 """)
 
     def guardar_en_db(self, contacto):
-        if contacto in self.lista_de_contactos:
-            tipo = contacto.devolver_tipo()
-            nombre = contacto.nombre
-            telefono = contacto.telefono
-            correo_electronico = contacto.correo_electronico
-            etiquetas = ",".join(contacto.etiquetas)
-            if tipo == "ContactoPersonal":
-                parentesco = contacto.parentesco
-                cumpleaños = str(contacto.cumpleaños)
-                self.cursor.execute(
-                    """
-                                    INSERT INTO Contactos_Personales(
-                                    nombre, 
-                                    telefono,
-                                    correo_electronico, 
-                                    parentesco, 
-                                    cumpleaños,
-                                    etiquetas
-                                    ) VALUES (?,?,?,?,?,?) 
-                                                """,
-                    (
-                        nombre,
-                        telefono,
-                        correo_electronico,
-                        parentesco,
-                        cumpleaños,
-                        etiquetas,
-                    ),
-                )
+        tipo = contacto.devolver_tipo()
+        nombre = contacto.nombre
+        telefono = contacto.telefono
+        correo_electronico = contacto.correo_electronico
+        etiquetas = ",".join(contacto.etiquetas)
+        if tipo == "ContactoPersonal":
+            parentesco = contacto.parentesco
+            cumpleaños = str(contacto.cumpleaños)
+            self.cursor.execute(
+                """
+                                INSERT INTO Contactos_Personales(
+                                nombre, 
+                                telefono,
+                                correo_electronico, 
+                                parentesco, 
+                                cumpleaños,
+                                etiquetas
+                                ) VALUES (?,?,?,?,?,?) 
+                                            """,
+                (
+                    nombre,
+                    telefono,
+                    correo_electronico,
+                    parentesco,
+                    cumpleaños,
+                    etiquetas,
+                ),
+            )
 
-            elif tipo == "ContactoLaboral":
-                cargo = contacto.cargo
-                empresa = contacto.empresa
-                self.cursor.execute(
-                    """
-                            INSERT INTO Contactos_Laborales(
-                            nombre, 
-                            telefono,
-                            correo_electronico, 
-                            empresa,
-                            cargo,
-                            etiquetas
-                            ) VALUES (?,?,?,?,?,?) 
-                                        """,
-                    (
-                        nombre,
+        elif tipo == "ContactoLaboral":
+            cargo = contacto.cargo
+            empresa = contacto.empresa
+            self.cursor.execute(
+                """
+                        INSERT INTO Contactos_Laborales(
+                        nombre, 
                         telefono,
-                        correo_electronico,
+                        correo_electronico, 
                         empresa,
                         cargo,
-                        etiquetas,
-                    ),
-                )
-            self.conexion.commit()
+                        etiquetas
+                        ) VALUES (?,?,?,?,?,?) 
+                                    """,
+                (
+                    nombre,
+                    telefono,
+                    correo_electronico,
+                    empresa,
+                    cargo,
+                    etiquetas,
+                ),
+            )
+        self.conexion.commit()
+        return True
 
     def comprobar_si_un_contacto_existe(self, nombre):
         for c in self.lista_de_contactos:
