@@ -421,6 +421,14 @@ class Agenda:
             print("\nNo existen datos previos. Se creará una nueva base de datos")
             return []
 
+    def hay_datos_en_la_bd(self):
+        self.cursor.execute("SELECT COUNT(*) FROM Contactos_Personales")
+        personales = self.cursor.fetchone()[0]
+        self.cursor.execute("SELECT COUNT(*) FROM Contactos_Laborales")
+        laborales = self.cursor.fetchone()[0]
+
+        return personales + laborales > 0
+
     def revisar_cumpleaños(self):
         for contacto in self.lista_de_contactos:
             if isinstance(contacto, ContactoPersonal) and contacto.es_el_cumple():
