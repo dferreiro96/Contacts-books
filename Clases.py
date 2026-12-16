@@ -67,10 +67,9 @@ class Agenda:
         self.conexion = sqlite3.connect("agenda.db")
         self.conexion.row_factory = sqlite3.Row
         self.cursor = self.conexion.cursor()
-        self.lista_de_contactos = self.descargar_datos()
         self.crear_tabla_personal()
         self.crear_tabla_laboral()
-        
+        self.lista_de_contactos = self.descargar_datos()
 
     def crear_tabla_personal(self):
         self.cursor.execute("""
@@ -321,7 +320,6 @@ class Agenda:
             if contacto.nombre == nombre and contacto.etiquetas:
                 etiquetas = contacto.etiquetas
                 return etiquetas
-
 
     def exportar_csv(self):
         try:
