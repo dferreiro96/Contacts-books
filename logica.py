@@ -265,8 +265,9 @@ def gestionar_agregar_contactos(mi_agenda: Agenda):
         return True
     elif opcion == 2:
         contacto_laboral(mi_agenda)
+        return True
     else:
-        return
+        return False
 
 
 def gestionar_eliminar_contacto(mi_agenda: Agenda):
