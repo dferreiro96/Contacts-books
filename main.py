@@ -17,8 +17,8 @@ def main():
     try:
         print("\nBienvenido a su agenda de contactos")
         mi_agenda = Agenda()
-        if mi_agenda.lista_de_contactos:
-            print("\nDatos cargados correctamente")
+        if mi_agenda.hay_datos_en_la_bd():
+            print("\nBase de datos recuperada")
             mi_agenda.revisar_cumpleaños()
         while True:
             menu()
