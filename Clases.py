@@ -242,7 +242,7 @@ class Agenda:
         repetido = self.comprobar_nombre(nuevo_nombre)
         if not repetido:
             contacto.nombre = nuevo_nombre
-            self.guardar_json()
+            self.conexion.commit()
             return True
         return False
 
