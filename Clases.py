@@ -278,31 +278,17 @@ class Agenda:
             print(f"\n{i}. {contacto}")
 
     def mostrar_contactos_laborales(self):
-        contactos_laborales = []
-        encontrado = False
-        for contacto in self.lista_de_contactos:
-            if isinstance(contacto, ContactoLaboral):
-                encontrado = True
-                contactos_laborales.append(contacto)
-        if encontrado:
-            ordenados = sorted(contactos_laborales, key=lambda x: x.nombre)
-            print("\nLista de contactos laborales: ")
-            for i, contacto in enumerate(ordenados, start=1):
-                print(f"\n{i}. {contacto}")
+        contactos = self.descargar_contacto_laboral()
+        print("\nLista de contactos laborales: ")
+        for i, contacto in enumerate(contactos, start=1):
+            print(f"\n{i}. {contacto}")
         else:
             print("\nNo se encontraron contactos laborales")
 
     def mostrar_contactos_personales(self):
-        encontrado = False
-        contactos_personales = []
-        for contacto in self.lista_de_contactos:
-            if isinstance(contacto, ContactoPersonal):
-                encontrado = True
-                contactos_personales.append(contacto)
-        if encontrado:
-            ordenados = sorted(contactos_personales, key=lambda x: x.nombre)
-            print("\nLista de contactos familiares: ")
-            for i, contacto in enumerate(ordenados, start=1):
+        contactos = desca
+        print("\nLista de contactos familiares: ")
+        for i, contacto in enumerate(ordenados, start=1):
                 print(f"\n{i}. {contacto}")
         else:
             print("\nNo se encontraron contactos familiares")
