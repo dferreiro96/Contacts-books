@@ -77,8 +77,8 @@ def eliminar_etiquetas(mi_agenda: Agenda, nombre):
     mi_agenda.mostrar_etiquetas_de_un_contacto(nombre)
 
 
-def modificar_fecha_de_cumpleaños(mi_agenda: Agenda, nombre):
-    nueva_fecha_de_cumpleaños = mi_agenda.modificar_fecha_de_cumpleaños(nombre)
+def modificar_fecha_de_cumpleaños(mi_agenda: Agenda, nombre, contactos):
+    nueva_fecha_de_cumpleaños = mi_agenda.modificar_fecha_de_cumpleaños(nombre, contactos)
     if nueva_fecha_de_cumpleaños:
         print("\nHa cambiado la fecha de cumpleaños correctamente.")
 
@@ -122,7 +122,7 @@ def gestionar_edicion_de_contactos(mi_agenda: Agenda):
                     case 2:
                         nuevo_numero = pedir_telefono()
                         modificar_generica(
-                            mi_agenda.modificar_telefono(contacto, nuevo_numero),
+                            mi_agenda.modificar_telefono(contacto, nuevo_numero, contactos),
                             "el número de teléfono",
                             "ese número de teléfono",
                         )
@@ -130,7 +130,7 @@ def gestionar_edicion_de_contactos(mi_agenda: Agenda):
                     case 3:
                         nuevo_email = pedir_correo_electronico()
                         modificar_generica(
-                            mi_agenda.modificar_correo_electronico(contacto, nuevo_email),
+                            mi_agenda.modificar_correo_electronico(contacto, nuevo_email, contactos),
                             "la dirección de correo electrónica",
                             "esa dirección de correo electrónica",
                         )
