@@ -266,11 +266,12 @@ class Agenda:
         return False
 
     def modificar_fecha_de_cumpleaños(self, nombre):
-        for contacto in self.lista_de_contactos:
-            if isinstance(contacto, ContactoPersonal) and contacto.nombre == nombre:
+        contactos = self.descargar_todos_los_datos()
+        for contacto in contactos:
+            if contacto.devolver_tipo() == "ContactoPersonal" and contacto.nombre == nombre:
                 nuevo_fecha_de_cumpleaños = pedir_fecha_cumple()
                 contacto.cumpleaños = nuevo_fecha_de_cumpleaños
-                self.guardar_json()
+                self.conexion.commit()
                 return True
         return False
 
