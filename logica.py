@@ -156,7 +156,7 @@ def gestionar_busqueda_de_contactos(mi_agenda: Agenda):
         elif opcion == 2:
             buscar_contacto_por_numero(mi_agenda)
         elif opcion == 3:
-            opcion_3_busqueda_de_contactos_por_etiquetas(mi_agenda)
+            busqueda_de_contactos_por_etiquetas(mi_agenda)
         else:
             return
 
@@ -179,7 +179,7 @@ def buscar_contacto_por_numero(mi_agenda: Agenda):
         print("\nContacto no existe")
 
 
-def opcion_3_busqueda_de_contactos_por_etiquetas(mi_agenda: Agenda):
+def busqueda_de_contactos_por_etiquetas(mi_agenda: Agenda):
     etiqueta = pedir_etiqueta()
     lista_de_contactos_con_la_etiqueta = mi_agenda.buscar_contactos_por_etiqueta(
         etiqueta
