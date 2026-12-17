@@ -261,7 +261,7 @@ class Agenda:
         repetido = self.comprobar_correo(nuevo_email)
         if not repetido:
             contacto.correo_electronico = nuevo_email
-            self.guardar_json()
+            self.conexion.commit()
             return True
         return False
 
