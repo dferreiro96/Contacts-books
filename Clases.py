@@ -245,9 +245,9 @@ class Agenda:
             return True
         return False
 
-    def modificar_telefono(self, contacto, nuevo_numero):
+    def modificar_telefono(self, contacto, nuevo_numero, contactos):
         nuevo_numero_formateado = formatear_numero_de_telefono(nuevo_numero)
-        repetido = self.comprobar_telefono(nuevo_numero_formateado)
+        repetido = self.comprobar_telefono(nuevo_numero_formateado, contactos)
         if not repetido:
             contacto.telefono = nuevo_numero_formateado
             self.conexion.commit()
