@@ -93,8 +93,8 @@ def modificar_generica(funcion, mensaje, mensaje2):
         print(f"\nYa existe un contacto con {mensaje2}")
 
 
-def modificar_etiquetas(mi_agenda: Agenda, nombre):
-    tiene_etiqueta = mi_agenda.comprobar_si_un_contacto_tiene_etiquetas(nombre)
+def modificar_etiquetas(mi_agenda: Agenda, nombre, contactos):
+    tiene_etiqueta = mi_agenda.comprobar_si_un_contacto_tiene_etiquetas(nombre, contactos)
     if tiene_etiqueta is not None:
         tiene_etiquetas(mi_agenda, nombre)
         return True
