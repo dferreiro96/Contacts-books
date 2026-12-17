@@ -241,10 +241,13 @@ class Agenda:
         repetido = self.comprobar_nombre(nuevo_nombre, contactos)
         if not repetido:
             nombre_actual = contacto.nombre
-            if contacto.tipo_origen == "ContactoPersonal":
-                self.cursor.execute(f"UPDATE Contactos_Personales SET nombre = {nuevo_nombre} WHERE nombre = {nombre_actual}")
+            if isinstance(contacto, ContactoPersonal):
+                tabla = "Contactos_Personales"
             else:
-                self.cursor.execute(f"UPDATE Contactos_Laborales SET nombre = {nuevo_nombre} WHERE nombre = {nombre_actual}")
+                tabla = "Contactos_Laborales"
+                
+            self.cursor.execute(f"UPDATE {tabla} SET nombre = ? WHERE nombre = ?", (nuevo_nombre, nombre_actual))
+            contacto.nombre = nuevo_nombre
             self.conexion.commit()
             return True
         return False
