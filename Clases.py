@@ -270,7 +270,6 @@ class Agenda:
                 return True
         return False
 
-
     def mostrar_agenda(self):
         print("\nLa lista de contactos es la siguiente: \n")
         ordenados = self.descargar_todos_los_datos()
@@ -289,7 +288,7 @@ class Agenda:
         contactos = desca
         print("\nLista de contactos familiares: ")
         for i, contacto in enumerate(ordenados, start=1):
-                print(f"\n{i}. {contacto}")
+            print(f"\n{i}. {contacto}")
         else:
             print("\nNo se encontraron contactos familiares")
 
@@ -402,18 +401,35 @@ class Agenda:
         self.cursor.execute("SELECT * FROM Contactos_Laborales ORDER BY nombre ASC")
         filas = self.cursor.fetchall()
         for fila in filas:
-            nombre = fila["nombre"]
-            telefono = fila["telefono"]
-            correo = fila["correo_electronico"]
-            empresa = fila["empresa"]
-            cargo = fila["cargo"]
             etiquetas = fila["etiquetas"].split(",") if fila["etiquetas"] else []
             nuevo_contacto_laboral = ContactoLaboral(
-                nombre, telefono, correo, empresa, cargo
+                fila["nombre"],
+                fila["telefono"],
+                fila["correo_electronico"],
+                fila["empresa"],
+                fila["cargo"],
             )
             nuevo_contacto_laboral.etiquetas = etiquetas
             contactos_laborales.append(nuevo_contacto_laboral)
         return contactos_laborales
+
+    def descargar_contacto_personal(self):
+        contactos_personales = []
+        self.cursor.execute("SELECT * FROM Contactos_Personales ORDER BY nombre ASC")
+        filas = self.cursor.fetchall()
+        for fila in filas:
+            etiquetas = fila["etiquetas"].split(",") if fila["etiquetas"] else []
+            cumple = datetime.strptime(fila["cumpleaños"], "%Y-%m-%d").date()
+            nuevo_contacto_personal = ContactoPersonal(
+                fila["nombre"],
+                fila["telefono"],
+                fila["correo_electronico"],
+                cumple,
+                fila["parentesco"],
+            )
+            nuevo_contacto_personal.etiquetas = etiquetas
+            contactos_personales.append(nuevo_contacto_personal)
+        return contactos_personales
 
     def descargar_datos(self):
         lista_reconstituida = []
