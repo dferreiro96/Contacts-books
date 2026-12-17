@@ -202,15 +202,14 @@ class Agenda:
         return None
 
     def buscar_contacto_por_numero(self, telefono):
-        str_telefono = str(telefono)
-        if len(str_telefono) == 8:
+        if len(telefono) == 8:
             telefono_formateado = (
-                f"+53 {str_telefono[:1]}-{str_telefono[1:4]}-{str_telefono[4:]}"
+                f"+53 {telefono[:1]}-{telefono[1:4]}-{telefono[4:]}"
             )
         else:
-            telefono_formateado = str(telefono)
-
-        for contacto in self.lista_de_contactos:
+            telefono_formateado = telefono
+        contactos = self.descargar_todos_los_datos()
+        for contacto in contactos:
             if contacto.telefono == telefono_formateado:
                 return contacto
         return None
