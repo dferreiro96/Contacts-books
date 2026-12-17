@@ -295,8 +295,8 @@ class Agenda:
         else:
             print("\nNo se encontraron contactos familiares")
 
-    def mostrar_etiquetas_de_un_contacto(self, nombre):
-        for contacto in self.lista_de_contactos:
+    def mostrar_etiquetas_de_un_contacto(self, nombre, contactos):
+        for contacto in contactos:
             if contacto.nombre == nombre:
                 etiquetas = contacto.etiquetas
                 for i, est in enumerate(etiquetas, start=1):
