@@ -279,10 +279,11 @@ class Agenda:
 
 
     def mostrar_agenda(self):
+        contactos_laborales = self.descargar_contacto_laboral()
+        contactos_personales = self.descargar_contacto_personal()
+        contactos = contactos_laborales + contactos_personales
         print("\nLa lista de contactos es la siguiente: \n")
-        self.cursor.execute("SELECT * FROM Contactos_Personales")
-        filas = self.cursor.fetchall()
-        ordenados = sorted(self.lista_de_contactos, key=lambda x: x.nombre)
+        ordenados = sorted(contactos, key=lambda x: x.nombre)
         for i, contacto in enumerate(ordenados, start=1):
             print(f"\n{i}. {contacto}")
 
