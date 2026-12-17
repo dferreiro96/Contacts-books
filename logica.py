@@ -41,9 +41,9 @@ def editar_etiquetas(mi_agenda: Agenda, nombre):
         print("\nContacto no existe")
 
 
-def tiene_etiquetas(mi_agenda: Agenda, nombre):
+def tiene_etiquetas(mi_agenda: Agenda, nombre, contactos):
     print(f"\nEtiquetas actuales de {nombre}\n")
-    etiquetas = mi_agenda.mostrar_etiquetas_de_un_contacto(nombre)
+    etiquetas = mi_agenda.mostrar_etiquetas_de_un_contacto(nombre, contactos)
     if etiquetas is not None:
         menu_editar_etiquetas()
         opcion = pedir_opcion([1, 2])
