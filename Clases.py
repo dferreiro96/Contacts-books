@@ -153,7 +153,8 @@ class Agenda:
         return True
 
     def comprobar_si_un_contacto_existe(self, nombre):
-        for c in self.lista_de_contactos:
+        contactos = self.descargar_todos_los_datos()
+        for c in contactos:
             if c.nombre == nombre:
                 return c
 
