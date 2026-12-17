@@ -216,7 +216,8 @@ class Agenda:
 
     def buscar_contactos_por_etiqueta(self, etiqueta):
         lista_con_etiquetas = []
-        for contacto in self.lista_de_contactos:
+        contactos = self.descargar_todos_los_datos()
+        for contacto in contactos:
             if etiqueta in contacto.etiquetas:
                 lista_con_etiquetas.append(contacto)
         lista_con_etiquetas.sort(key=lambda x: x.nombre)
