@@ -163,8 +163,7 @@ class Agenda:
             any(nombre == contacto.nombre for contacto in contactos)
         )
 
-    def comprobar_telefono(self, telefono):
-        contactos = self.descargar_todos_los_datos()
+    def comprobar_telefono(self, telefono, contactos):
         return bool(
             any(telefono == contacto.telefono for contacto in contactos)
         )
