@@ -454,7 +454,6 @@ class Agenda:
         personales = self.cursor.fetchone()[0]
         self.cursor.execute("SELECT COUNT(*) FROM Contactos_Laborales")
         laborales = self.cursor.fetchone()[0]
-
         return personales + laborales > 0
 
     def revisar_cumpleaños(self):
