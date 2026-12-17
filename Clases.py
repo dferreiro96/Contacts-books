@@ -378,7 +378,7 @@ class Agenda:
     def reconstruir_contactos(self, fila):
         etiquetas = fila["etiquetas"].split(",") if fila["etiquetas"] else []
 
-        if fila["tipo_origin"] == "ContactoPersonal":
+        if fila["tipo_origen"] == "ContactoPersonal":
             fecha_valida = datetime.strptime(fila["cumpleaños"], "%Y-%m-%d").date()
             contacto = ContactoPersonal(
                 fila["nombre"],
