@@ -103,45 +103,50 @@ def modificar_etiquetas(mi_agenda: Agenda, nombre):
 
 
 def gestionar_edicion_de_contactos(mi_agenda: Agenda):
-    nombre = pedir_nombre()
-    contacto = mi_agenda.buscar_contacto_por_nombre(nombre)
-    if contacto is not None:
-        menu_editar_por()
-        opcion = pedir_opcion([1, 2, 3, 4, 5, 6])
-        match opcion:
-            case 1:
-                nuevo_nombre = pedir_nombre()
-                modificar_generica(
-                    mi_agenda.modificar_nombre(contacto, nuevo_nombre),
-                    "el nombre del contacto",
-                    "ese nombre",
-                )
-                return True
-            case 2:
-                nuevo_numero = pedir_telefono()
-                modificar_generica(
-                    mi_agenda.modificar_telefono(contacto, nuevo_numero),
-                    "el número de teléfono",
-                    "ese número de teléfono",
-                )
-                return True
-            case 3:
-                nuevo_email = pedir_correo_electronico()
-                modificar_generica(
-                    mi_agenda.modificar_correo_electronico(contacto, nuevo_email),
-                    "la dirección de correo electrónica",
-                    "esa dirección de correo electrónica",
-                )
-                return True
-            case 4:
-                modificar_fecha_de_cumpleaños(mi_agenda, nombre)
-                return True
-            case 5:
-                modificar_etiquetas(mi_agenda, nombre)
-            case 6:
-                return
+    contactos = mi_agenda.descargar_todos_los_datos()
+    if contactos is not None:
+        nombre = pedir_nombre()
+        for contacto in contactos:
+            if nombre in contacto.nombre:
+                menu_editar_por()
+                opcion = pedir_opcion([1, 2, 3, 4, 5, 6])
+                match opcion:
+                    case 1:
+                        nuevo_nombre = pedir_nombre()
+                        modificar_generica(
+                            mi_agenda.modificar_nombre(contacto, nuevo_nombre),
+                            "el nombre del contacto",
+                            "ese nombre",
+                        )
+                        return True
+                    case 2:
+                        nuevo_numero = pedir_telefono()
+                        modificar_generica(
+                            mi_agenda.modificar_telefono(contacto, nuevo_numero),
+                            "el número de teléfono",
+                            "ese número de teléfono",
+                        )
+                        return True
+                    case 3:
+                        nuevo_email = pedir_correo_electronico()
+                        modificar_generica(
+                            mi_agenda.modificar_correo_electronico(contacto, nuevo_email),
+                            "la dirección de correo electrónica",
+                            "esa dirección de correo electrónica",
+                        )
+                        return True
+                    case 4:
+                        modificar_fecha_de_cumpleaños(mi_agenda, nombre)
+                        return True
+                    case 5:
+                        modificar_etiquetas(mi_agenda, nombre)
+                    case 6:
+                       return
+            else:
+                print("\nContacto no existe")
+                return False
     else:
-        print("\nContacto no existe")
+        print("\nNo se han guardado contactos aún")
         return False
 
 

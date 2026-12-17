@@ -159,8 +159,9 @@ class Agenda:
                 return c
 
     def comprobar_nombre(self, nombre):
+        contactos = self.descargar_todos_los_datos()
         return bool(
-            any(nombre == contacto.nombre for contacto in self.lista_de_contactos)
+            any(nombre == contacto.nombre for contacto in contactos)
         )
 
     def comprobar_telefono(self, telefono):
