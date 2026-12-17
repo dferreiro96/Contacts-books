@@ -461,6 +461,11 @@ class Agenda:
         personales = self.cursor.fetchone()[0]
         return personales > 0
 
+    def hay_datos_en_la_bd_laboral(self):
+        self.cursor.execute("SELECT COUNT(*) FROM Contactos_Laborales")
+        laborales = self.cursor.fetchone()[0]
+        return laborales > 0
+
     def revisar_cumpleaños(self):
         lista_de_cumpleañeros = []
         self.cursor.execute("SELECT nombre, cumpleaños FROM Contactos_Personales")
