@@ -146,7 +146,7 @@ def gestionar_edicion_de_contactos(mi_agenda: Agenda):
 
 
 def gestionar_busqueda_de_contactos(mi_agenda: Agenda):
-    if not mi_agenda.lista_de_contactos:
+    if not mi_agenda.hay_datos_en_la_bd():
         print("\nAún no ha guardado ningún contacto")
     else:
         menu_filtar_contactos()
