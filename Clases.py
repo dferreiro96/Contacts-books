@@ -181,11 +181,11 @@ class Agenda:
             etiqueta = pedir_etiqueta()
             contacto.añadir_etiqueta(etiqueta)
 
-    def añadir_etiqueta(self, nombre, etiqueta):
-        for c in self.lista_de_contactos:
+    def añadir_etiqueta(self, nombre, etiqueta, contactos):
+        for c in contactos:
             if c.nombre == nombre:
                 c.etiquetas.append(etiqueta)
-                self.guardar_json()
+                self.conexion.commit()
                 return True
         return False
 

@@ -53,13 +53,13 @@ def tiene_etiquetas(mi_agenda: Agenda, nombre, contactos):
             eliminar_etiquetas(mi_agenda, nombre)
 
 
-def no_tiene_etiquetas(mi_agenda: Agenda, nombre):
+def no_tiene_etiquetas(mi_agenda: Agenda, nombre, contactos):
     print(f"\n{nombre} no tiene etiquetas actualmente.")
     menu_añadir_etiquetas()
     opcion = pedir_opcion([1])
     if opcion == 1:
         etiqueta = pedir_etiqueta()
-        etiqueta_a_añadir = mi_agenda.añadir_etiqueta(nombre, etiqueta)
+        etiqueta_a_añadir = mi_agenda.añadir_etiqueta(nombre, etiqueta, contactos)
         if etiqueta_a_añadir:
             print(f"\nSe ha añadido la etiqueta al contacto {nombre}")
             print("\nEtiquetas del contacto\n")
@@ -96,7 +96,7 @@ def modificar_generica(funcion, mensaje, mensaje2):
 def modificar_etiquetas(mi_agenda: Agenda, nombre, contactos):
     tiene_etiqueta = mi_agenda.comprobar_si_un_contacto_tiene_etiquetas(nombre, contactos)
     if tiene_etiqueta is not None:
-        tiene_etiquetas(mi_agenda, nombre)
+        tiene_etiquetas(mi_agenda, nombre, contactos)
         return True
     no_tiene_etiquetas(mi_agenda, nombre)
     return False
