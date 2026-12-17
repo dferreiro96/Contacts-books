@@ -393,31 +393,30 @@ class Agenda:
                             ORDER BY nombre ASC """)
 
         filas = self.cursor.fetchall()
-        return
+        return [self.reconstruir_contactos(fila) for fila in filas]
 
-    def reconstruir_contactos(self, filas):
-        for fila in filas:
-            etiquetas = fila["etiquetas"].split(",") if fila["etiquetas"] else []
+    def reconstruir_contactos(self, fila):
+        etiquetas = fila["etiquetas"].split(",") if fila["etiquetas"] else []
 
-            if fila["tipo_origin"] == "ContactoPersonal":
-                fecha_valida = datetime.strptime(fila["cumpleaños"], "%Y-%m-%d").date()
-                contacto = ContactoPersonal(
-                    fila["nombre"],
-                    fila["telefono"],
-                    fila["correo_electronico"],
-                    fecha_valida,
-                    fila["parentesco"],
-                )
-            else:
-                contacto = ContactoLaboral(
-                    fila["nombre"],
-                    fila["telefono"],
-                    fila["correo_electronico"],
-                    fila["empresa"],
-                    fila["cargo"],
-                )
-            contacto.etiquetas = etiquetas
-            return contacto
+        if fila["tipo_origin"] == "ContactoPersonal":
+            fecha_valida = datetime.strptime(fila["cumpleaños"], "%Y-%m-%d").date()
+            contacto = ContactoPersonal(
+                fila["nombre"],
+                fila["telefono"],
+                fila["correo_electronico"],
+                fecha_valida,
+                fila["parentesco"],
+            )
+        else:
+            contacto = ContactoLaboral(
+                fila["nombre"],
+                fila["telefono"],
+                fila["correo_electronico"],
+                fila["empresa"],
+                fila["cargo"],
+            )
+        contacto.etiquetas = etiquetas
+        return contacto
 
     def descargar_contacto_laboral(self):
         contactos_laborales = []
