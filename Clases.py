@@ -413,7 +413,7 @@ class Agenda:
 
     def descargar_contacto_laboral(self):
         contactos_laborales = []
-        self.cursor.execute("SELECT * FROM Contactos_Laborales")
+        self.cursor.execute("SELECT * FROM Contactos_Laborales ORDER BY nombre ASC")
         filas = self.cursor.fetchall()
         for fila in filas:
             nombre = fila["nombre"]
