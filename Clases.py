@@ -397,7 +397,8 @@ class Agenda:
             contactos_personales.append(nuevo_contacto_personal)
         return contactos_personales
 
-    def descargar_contacto_laboral(self, lista_reconstituida):
+    def descargar_contacto_laboral(self):
+        contactos_laborales = []
         self.cursor.execute("SELECT * FROM Contactos_Laborales")
         filas = self.cursor.fetchall()
         for fila in filas:
@@ -411,8 +412,8 @@ class Agenda:
                 nombre, telefono, correo, empresa, cargo
             )
             nuevo_contacto_laboral.etiquetas = etiquetas
-            lista_reconstituida.append(nuevo_contacto_laboral)
-        return lista_reconstituida
+            contactos_laborales.append(nuevo_contacto_laboral)
+        return contactos_laborales
 
     def descargar_datos(self):
         lista_reconstituida = []
