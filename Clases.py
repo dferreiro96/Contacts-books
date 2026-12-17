@@ -476,7 +476,7 @@ class Agenda:
         for fila in filas:
             if fila["cumpleaños"] == hoy:
                 lista_de_cumpleañeros.append(fila["nombre"])
-        print("\nHoy es el cumpleaños de: ")
-        for i, nombre in enumerate(lista_de_cumpleañeros, start=1):
-            print(f"{i}. {nombre}")
-        print("Envíale(s) felicidades !!")
+                print("\nHoy es el cumpleaños de: ")
+                for i, nombre in enumerate(lista_de_cumpleañeros, start=1):
+                    print(f"{i}. {nombre}")
+                    print("Envíale(s) felicidades !!")
