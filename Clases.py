@@ -274,9 +274,6 @@ class Agenda:
         self.cursor.execute("""
                             SELECT * FROM Contactos_Personales
                             """)
-        
-        
-
 
     def mostrar_agenda(self):
         contactos_laborales = self.descargar_contacto_laboral()
@@ -394,25 +391,33 @@ class Agenda:
                             FROM Contactos_Laborales
                             
                             ORDER BY nombre ASC """)
-        
+
         filas = self.cursor.fetchall()
-        return filas
-    
-    
+        return
+
+    def reconstruir_contactos(self, filas):
         for fila in filas:
-            nombre = fila["nombre"]
-            telefono = fila["telefono"]
-            correo = fila["correo_electronico"]
-            cumpleaños = fila["cumpleaños"]
-            parentesco = fila["parentesco"]
             etiquetas = fila["etiquetas"].split(",") if fila["etiquetas"] else []
-            fecha_valida = datetime.strptime(cumpleaños, "%Y-%m-%d").date()
-            nuevo_contacto_personal = ContactoPersonal(
-                nombre, telefono, correo, fecha_valida, parentesco
-            )
-            nuevo_contacto_personal.etiquetas = etiquetas
-            contactos_personales.append(nuevo_contacto_personal)
-        return contactos_personales
+
+            if fila["tipo_origin"] == "ContactoPersonal":
+                fecha_valida = datetime.strptime(fila["cumpleaños"], "%Y-%m-%d").date()
+                contacto = ContactoPersonal(
+                    fila["nombre"],
+                    fila["telefono"],
+                    fila["correo_electronico"],
+                    fecha_valida,
+                    fila["parentesco"],
+                )
+            else:
+                contacto = ContactoLaboral(
+                    fila["nombre"],
+                    fila["telefono"],
+                    fila["correo_electronico"],
+                    fila["empresa"],
+                    fila["cargo"],
+                )
+            contacto.etiquetas = etiquetas
+            return contacto
 
     def descargar_contacto_laboral(self):
         contactos_laborales = []
@@ -470,4 +475,3 @@ class Agenda:
         for i, nombre in enumerate(lista_de_cumpleañeros, start=1):
             print(f"{i}. {nombre}")
         print("Envíale(s) felicidades !!")
-               
