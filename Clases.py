@@ -270,10 +270,6 @@ class Agenda:
                 return True
         return False
 
-    def recuperar_todos_contactos_de_la_bd(self):
-        self.cursor.execute("""
-                            SELECT * FROM Contactos_Personales
-                            """)
 
     def mostrar_agenda(self):
         print("\nLa lista de contactos es la siguiente: \n")
