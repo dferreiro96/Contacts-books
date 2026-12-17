@@ -152,7 +152,7 @@ def gestionar_busqueda_de_contactos(mi_agenda: Agenda):
         menu_filtar_contactos()
         opcion = pedir_opcion([1, 2, 3, 4])
         if opcion == 1:
-            opcion_1_busqueda_de_contactos_por_nombre(mi_agenda)
+            busqueda_de_contactos_por_nombre(mi_agenda)
         elif opcion == 2:
             buscar_contacto_por_numero(mi_agenda)
         elif opcion == 3:
@@ -161,7 +161,7 @@ def gestionar_busqueda_de_contactos(mi_agenda: Agenda):
             return
 
 
-def opcion_1_busqueda_de_contactos_por_nombre(mi_agenda: Agenda):
+def busqueda_de_contactos_por_nombre(mi_agenda: Agenda):
     nombre = pedir_nombre()
     contacto = mi_agenda.comprobar_si_un_contacto_existe(nombre)
     if contacto:
