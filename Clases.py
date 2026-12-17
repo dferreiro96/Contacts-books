@@ -277,10 +277,11 @@ class Agenda:
             print(f"\n{i}. {contacto}")
 
     def mostrar_contactos_laborales(self):
-        contactos = self.descargar_contacto_laboral()
-        print("\nLista de contactos laborales: ")
-        for i, contacto in enumerate(contactos, start=1):
-            print(f"\n{i}. {contacto}")
+        if self.hay_datos_en_la_bd_laboral():
+            contactos = self.descargar_contacto_laboral()
+            print("\nLista de contactos laborales: ")
+            for i, contacto in enumerate(contactos, start=1):
+                print(f"\n{i}. {contacto}")
         else:
             print("\nNo se encontraron contactos laborales")
 
