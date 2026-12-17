@@ -273,7 +273,7 @@ class Agenda:
                 contacto.cumpleaños = nuevo_fecha_de_cumpleaños
                 self.conexion.commit()
                 return True
-        return False
+            return False
 
     def mostrar_agenda(self):
         print("\nLa lista de contactos es la siguiente: \n")
