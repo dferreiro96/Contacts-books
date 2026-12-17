@@ -252,7 +252,7 @@ class Agenda:
         repetido = self.comprobar_telefono(nuevo_numero_formateado)
         if not repetido:
             contacto.telefono = nuevo_numero_formateado
-            self.guardar_json()
+            self.conexion.commit()
             return True
         return False
 
