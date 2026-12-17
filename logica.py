@@ -174,7 +174,7 @@ def buscar_contacto_por_numero(mi_agenda: Agenda):
     numero = pedir_telefono()
     contacto_buscado = mi_agenda.buscar_contacto_por_numero(numero)
     if contacto_buscado:
-        print(contacto_buscado)
+        print(f"\n{contacto_buscado}")
     else:
         print("\nContacto no existe")
 
