@@ -262,8 +262,7 @@ class Agenda:
             return True
         return False
 
-    def modificar_fecha_de_cumpleaños(self, nombre):
-        contactos = self.descargar_todos_los_datos()
+    def modificar_fecha_de_cumpleaños(self, nombre, contactos):
         for contacto in contactos:
             if contacto.devolver_tipo() == "ContactoPersonal" and contacto.nombre == nombre:
                 nuevo_fecha_de_cumpleaños = pedir_fecha_cumple()
