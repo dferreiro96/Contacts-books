@@ -254,8 +254,8 @@ class Agenda:
             return True
         return False
 
-    def modificar_correo_electronico(self, contacto, nuevo_email):
-        repetido = self.comprobar_correo(nuevo_email)
+    def modificar_correo_electronico(self, contacto, nuevo_email, contactos):
+        repetido = self.comprobar_correo(nuevo_email, contactos)
         if not repetido:
             contacto.correo_electronico = nuevo_email
             self.conexion.commit()
