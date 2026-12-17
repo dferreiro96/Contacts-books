@@ -171,10 +171,11 @@ class Agenda:
         )
 
     def comprobar_correo(self, correo):
+        contactos = self.descargar_todos_los_datos()
         return bool(
             any(
                 correo == contacto.correo_electronico
-                for contacto in self.lista_de_contactos
+                for contacto in contactos
             )
         )
 
