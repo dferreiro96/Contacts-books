@@ -159,21 +159,14 @@ class Agenda:
                 return c
 
     def comprobar_nombre(self, nombre, contactos):
-        return bool(
-            any(nombre == contacto.nombre for contacto in contactos)
-        )
+        return bool(any(nombre == contacto.nombre for contacto in contactos))
 
     def comprobar_telefono(self, telefono, contactos):
-        return bool(
-            any(telefono == contacto.telefono for contacto in contactos)
-        )
+        return bool(any(telefono == contacto.telefono for contacto in contactos))
 
     def comprobar_correo(self, correo, contactos):
         return bool(
-            any(
-                correo == contacto.correo_electronico
-                for contacto in contactos
-            )
+            any(correo == contacto.correo_electronico for contacto in contactos)
         )
 
     def agregar_contacto(self, contacto: Contacto, retorno):
@@ -203,9 +196,7 @@ class Agenda:
 
     def buscar_contacto_por_numero(self, telefono):
         if len(telefono) == 8:
-            telefono_formateado = (
-                f"+53 {telefono[:1]}-{telefono[1:4]}-{telefono[4:]}"
-            )
+            telefono_formateado = f"+53 {telefono[:1]}-{telefono[1:4]}-{telefono[4:]}"
         else:
             telefono_formateado = telefono
         contactos = self.descargar_todos_los_datos()
@@ -245,8 +236,11 @@ class Agenda:
                 tabla = "Contactos_Personales"
             else:
                 tabla = "Contactos_Laborales"
-                
-            self.cursor.execute(f"UPDATE {tabla} SET nombre = ? WHERE nombre = ?", (nuevo_nombre, nombre_actual))
+
+            self.cursor.execute(
+                f"UPDATE {tabla} SET nombre = ? WHERE nombre = ?",
+                (nuevo_nombre, nombre_actual),
+            )
             contacto.nombre = nuevo_nombre
             self.conexion.commit()
             return True
@@ -271,7 +265,10 @@ class Agenda:
 
     def modificar_fecha_de_cumpleaños(self, nombre, contactos):
         for contacto in contactos:
-            if contacto.devolver_tipo() == "ContactoPersonal" and contacto.nombre == nombre:
+            if (
+                contacto.devolver_tipo() == "ContactoPersonal"
+                and contacto.nombre == nombre
+            ):
                 nuevo_fecha_de_cumpleaños = pedir_fecha_cumple()
                 contacto.cumpleaños = nuevo_fecha_de_cumpleaños
                 self.conexion.commit()
