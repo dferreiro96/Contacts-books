@@ -136,7 +136,7 @@ def gestionar_edicion_de_contactos(mi_agenda: Agenda):
                         )
                         return True
                     case 4:
-                        modificar_fecha_de_cumpleaños(mi_agenda, nombre)
+                        modificar_fecha_de_cumpleaños(mi_agenda, nombre, contactos)
                         return True
                     case 5:
                         modificar_etiquetas(mi_agenda, nombre)

@@ -303,8 +303,7 @@ class Agenda:
                     print(f"{i}. {est}")
                 return etiquetas, len(etiquetas)
 
-    def comprobar_si_un_contacto_tiene_etiquetas(self, nombre):
-        contactos = self.descargar_todos_los_datos()
+    def comprobar_si_un_contacto_tiene_etiquetas(self, nombre, contactos):
         for contacto in contactos:
             if contacto.nombre == nombre and contacto.etiquetas:
                 etiquetas = contacto.etiquetas
