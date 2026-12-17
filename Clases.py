@@ -359,14 +359,14 @@ class Agenda:
     def descargar_todos_los_datos(self):
         self.cursor.execute("""
                             SELECT 'ContactoPersonal' AS tipo_origen,
-                            nombre, telefono, correo, cumpleaños, parentesco, 
+                            nombre, telefono, correo_electronico, cumpleaños, parentesco, 
                             etiquetas, NULL AS empresa, NULL AS cargo
                             FROM Contactos_Personales
                             
                             UNION ALL
                             
                             SELECT 'ContactoLaboral' AS tipo_origin,
-                            nombre, telefono, correo, cargo, empresa, 
+                            nombre, telefono, correo_electronico, cargo, empresa, 
                             etiquetas, NULL AS cumpleaños, NULL AS parentesco
                             FROM Contactos_Laborales
                             
