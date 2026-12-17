@@ -63,7 +63,7 @@ def no_tiene_etiquetas(mi_agenda: Agenda, nombre, contactos):
         if etiqueta_a_añadir:
             print(f"\nSe ha añadido la etiqueta al contacto {nombre}")
             print("\nEtiquetas del contacto\n")
-            mi_agenda.mostrar_etiquetas_de_un_contacto(nombre)
+            mi_agenda.mostrar_etiquetas_de_un_contacto(nombre, contactos)
 
 
 def eliminar_etiquetas(mi_agenda: Agenda, nombre):
