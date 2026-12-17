@@ -370,7 +370,7 @@ class Agenda:
                             
                             UNION ALL
                             
-                            SELECT 'ContactoLaboral' AS tipo_origin,
+                            SELECT 'ContactoLaboral' AS tipo_origen,
                             nombre, telefono, correo_electronico, cargo, empresa, 
                             etiquetas, NULL AS cumpleaños, NULL AS parentesco
                             FROM Contactos_Laborales
