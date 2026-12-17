@@ -285,9 +285,9 @@ class Agenda:
             print("\nNo se encontraron contactos laborales")
 
     def mostrar_contactos_personales(self):
-        contactos = desca
+        contactos = self.descargar_contacto_personal()
         print("\nLista de contactos familiares: ")
-        for i, contacto in enumerate(ordenados, start=1):
+        for i, contacto in enumerate(contactos, start=1):
             print(f"\n{i}. {contacto}")
         else:
             print("\nNo se encontraron contactos familiares")
