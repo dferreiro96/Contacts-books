@@ -240,8 +240,8 @@ class Agenda:
             return True
         return False
 
-    def modificar_nombre(self, contacto, nuevo_nombre):
-        repetido = self.comprobar_nombre(nuevo_nombre)
+    def modificar_nombre(self, contacto, nuevo_nombre, contactos):
+        repetido = self.comprobar_nombre(nuevo_nombre, contactos)
         if not repetido:
             contacto.nombre = nuevo_nombre
             self.conexion.commit()
