@@ -240,7 +240,11 @@ class Agenda:
     def modificar_nombre(self, contacto, nuevo_nombre, contactos):
         repetido = self.comprobar_nombre(nuevo_nombre, contactos)
         if not repetido:
-            contacto.nombre = nuevo_nombre
+            nombre_actual = contacto.nombre
+            if contacto.tipo_origen == "ContactoPersonal":
+                self.cursor.execute(f"UPDATE Contactos_Personales SET nombre = {nuevo_nombre} WHERE nombre = {nombre_actual}")
+            else:
+                self.cursor.execute(f"UPDATE Contactos_Laborales SET nombre = {nuevo_nombre} WHERE nombre = {nombre_actual}")
             self.conexion.commit()
             return True
         return False

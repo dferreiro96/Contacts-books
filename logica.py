@@ -104,7 +104,7 @@ def modificar_etiquetas(mi_agenda: Agenda, nombre, contactos):
 
 def gestionar_edicion_de_contactos(mi_agenda: Agenda):
     contactos = mi_agenda.descargar_todos_los_datos()
-    if contactos is not None:
+    if contactos is not None: 
         nombre = pedir_nombre()
         for contacto in contactos:
             if nombre in contacto.nombre:
@@ -142,9 +142,9 @@ def gestionar_edicion_de_contactos(mi_agenda: Agenda):
                         modificar_etiquetas(mi_agenda, nombre, contactos)
                     case 6:
                        return
-            else:
-                print("\nContacto no existe")
-                return False
+        
+        print("\nContacto no existe")
+        return False
     else:
         print("\nNo se han guardado contactos aún")
         return False
