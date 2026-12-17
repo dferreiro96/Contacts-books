@@ -374,8 +374,8 @@ class Agenda:
                             UNION ALL
                             
                             SELECT 'ContactoLaboral' AS tipo_origen,
-                            nombre, telefono, correo_electronico, cargo, empresa, 
-                            etiquetas, NULL AS cumpleaños, NULL AS parentesco
+                            nombre, telefono, correo_electronico, NULL AS cumpleaños,
+                            NULL AS parentesco, etiquetas, empresa, cargo
                             FROM Contactos_Laborales
                             
                             ORDER BY nombre ASC """)
