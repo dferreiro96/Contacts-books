@@ -165,8 +165,9 @@ class Agenda:
         )
 
     def comprobar_telefono(self, telefono):
+        contactos = self.descargar_todos_los_datos()
         return bool(
-            any(telefono == contacto.telefono for contacto in self.lista_de_contactos)
+            any(telefono == contacto.telefono for contacto in contactos)
         )
 
     def comprobar_correo(self, correo):
