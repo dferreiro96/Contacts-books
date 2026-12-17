@@ -114,7 +114,7 @@ def gestionar_edicion_de_contactos(mi_agenda: Agenda):
                     case 1:
                         nuevo_nombre = pedir_nombre()
                         modificar_generica(
-                            mi_agenda.modificar_nombre(contacto, nuevo_nombre),
+                            mi_agenda.modificar_nombre(contacto, nuevo_nombre, contactos),
                             "el nombre del contacto",
                             "ese nombre",
                         )
