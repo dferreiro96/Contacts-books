@@ -158,8 +158,7 @@ class Agenda:
             if c.nombre == nombre:
                 return c
 
-    def comprobar_nombre(self, nombre):
-        contactos = self.descargar_todos_los_datos()
+    def comprobar_nombre(self, nombre, contactos):
         return bool(
             any(nombre == contacto.nombre for contacto in contactos)
         )
