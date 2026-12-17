@@ -270,8 +270,18 @@ class Agenda:
                 return True
         return False
 
+    def recuperar_todos_contactos_de_la_bd(self):
+        self.cursor.execute("""
+                            SELECT * FROM Contactos_Personales
+                            """)
+        
+        
+
+
     def mostrar_agenda(self):
         print("\nLa lista de contactos es la siguiente: \n")
+        self.cursor.execute("SELECT * FROM Contactos_Personales")
+        filas = self.cursor.fetchall()
         ordenados = sorted(self.lista_de_contactos, key=lambda x: x.nombre)
         for i, contacto in enumerate(ordenados, start=1):
             print(f"\n{i}. {contacto}")
@@ -368,7 +378,8 @@ class Agenda:
         except PermissionError:
             return False
 
-    def descargar_contacto_personal(self, lista_reconstituida):
+    def descargar_contacto_personal(self):
+        contactos_personales = []
         self.cursor.execute("SELECT * FROM Contactos_Personales")
         filas = self.cursor.fetchall()
         for fila in filas:
@@ -383,8 +394,8 @@ class Agenda:
                 nombre, telefono, correo, fecha_valida, parentesco
             )
             nuevo_contacto_personal.etiquetas = etiquetas
-            lista_reconstituida.append(nuevo_contacto_personal)
-        return lista_reconstituida
+            contactos_personales.append(nuevo_contacto_personal)
+        return contactos_personales
 
     def descargar_contacto_laboral(self, lista_reconstituida):
         self.cursor.execute("SELECT * FROM Contactos_Laborales")

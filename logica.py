@@ -192,7 +192,7 @@ def opcion_3_busqueda_de_contactos_por_etiquetas(mi_agenda: Agenda):
 
 
 def gestionar_mostrar_contactos(mi_agenda: Agenda):
-    if not mi_agenda.lista_de_contactos:
+    if not mi_agenda.hay_datos_en_la_bd():
         print("\nAún no ha guardado ningún contacto")
     else:
         menu_mostrar_tipo_de_contacto()
