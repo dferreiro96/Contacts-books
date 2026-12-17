@@ -165,7 +165,7 @@ def busqueda_de_contactos_por_nombre(mi_agenda: Agenda):
     nombre = pedir_nombre()
     contacto = mi_agenda.comprobar_si_un_contacto_existe(nombre)
     if contacto:
-        print(contacto)
+        print(f"\n{contacto}")
     else:
         print("\nEl contacto no existe")
 
