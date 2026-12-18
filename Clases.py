@@ -275,13 +275,11 @@ class Agenda:
 
     def modificar_fecha_de_cumpleaños(self, nombre, contactos):
         for contacto in contactos:
-            if (
-                contacto.devolver_tipo() == "ContactoPersonal"
-                and contacto.nombre == nombre
-            ):
+            if isinstance(contacto, ContactoPersonal) and contacto.nombre == nombre:
                 nuevo_fecha_de_cumpleaños = pedir_fecha_cumple()
-                contacto.cumpleaños = nuevo_fecha_de_cumpleaños
+                self.cursor.execute("UPDATE Contactos_Personales SET cumpleaños = ? WHERE nombre = ?", (nuevo_fecha_de_cumpleaños, contacto.nombre))
                 self.conexion.commit()
+                contacto.cumpleaños = nuevo_fecha_de_cumpleaños
                 return True
             return False
 
