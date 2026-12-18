@@ -179,15 +179,22 @@ class Agenda:
             if c.etiquetas:
                 etiquetas = c.etiquetas
                 return etiquetas
-        return False
+        return None
 
     def añadir_etiqueta(self, nombre, etiqueta, contactos):
         for c in contactos:
             if c.nombre == nombre:
-                self.cursor.execute("UPDATE {tabla} SET etiquetas = ? WHERE nombre = ?")
-                self.conexion.commit()
-                c.etiquetas.append(etiqueta)
-                return True
+                etiquetas = self.extraer_etiquetas_de_un_contacto(contactos)
+                if etiquetas is not None:
+                    if isinstance(c, ContactoPersonal):
+                        tabla = "Contactos_Personales"
+                    else:
+                        tabla = "Contactos_Laborales"
+                    etiquetas_actualizadas = etiquetas + [etiqueta]
+                    self.cursor.execute(f"UPDATE {tabla} SET etiquetas = ? WHERE nombre = ?", (etiquetas_actualizadas, nombre))
+                    self.conexion.commit()
+                    c.etiquetas.append(etiqueta)
+                    return True
         return False
 
     def comprobar_si_un_contacto_tiene_etiqueta_en_especifico(self, nombre, etiqueta):
