@@ -174,12 +174,6 @@ class Agenda:
             etiqueta = pedir_etiqueta()
             contacto.añadir_etiqueta(etiqueta)
             
-    def extraer_etiquetas_de_un_contacto(self, contactos):
-        for c in contactos:
-            if c.etiquetas:
-                etiquetas = c.etiquetas
-                return etiquetas
-        return None
 
     def añadir_etiqueta(self, nombre, etiqueta, contactos):
         for c in contactos:
