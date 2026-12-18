@@ -184,7 +184,7 @@ class Agenda:
     def añadir_etiqueta(self, nombre, etiqueta, contactos):
         for c in contactos:
             if c.nombre == nombre:
-                etiquetas = self.extraer_etiquetas_de_un_contacto(contactos)
+                etiquetas = c.etiquetas
                 if etiquetas is not None:
                     if isinstance(c, ContactoPersonal):
                         tabla = "Contactos_Personales"
