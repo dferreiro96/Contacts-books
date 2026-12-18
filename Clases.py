@@ -250,6 +250,11 @@ class Agenda:
         nuevo_numero_formateado = formatear_numero_de_telefono(nuevo_numero)
         repetido = self.comprobar_telefono(nuevo_numero_formateado, contactos)
         if not repetido:
+            if isinstance(contacto, ContactoPersonal):
+                tabla = "Contactos_Personales"
+            else:
+                tabla = "Contactos_Laborales"
+            self.cursor.execute(f"UPDATE {tabla} SET telefono = ? WHERE nombre = ?", (nuevo_numero_formateado, contacto.nombre))
             contacto.telefono = nuevo_numero_formateado
             self.conexion.commit()
             return True
