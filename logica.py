@@ -24,10 +24,10 @@ from utilidades import (
 )
 
 
-def editar_etiquetas(mi_agenda: Agenda, nombre):
+def editar_etiquetas(mi_agenda: Agenda, nombre, contactos):
     etiqueta = pedir_etiqueta()
     resultado = mi_agenda.comprobar_si_un_contacto_tiene_etiqueta_en_especifico(
-        nombre, etiqueta
+        nombre, etiqueta, contactos
     )
     if resultado:
         print("\nEl contacto ya tiene esa etiqueta")
@@ -48,7 +48,7 @@ def tiene_etiquetas(mi_agenda: Agenda, nombre, contactos):
         menu_editar_etiquetas()
         opcion = pedir_opcion([1, 2])
         if opcion == 1:
-            editar_etiquetas(mi_agenda, nombre)
+            editar_etiquetas(mi_agenda, nombre, contactos)
         else:
             eliminar_etiquetas(mi_agenda, nombre)
 
