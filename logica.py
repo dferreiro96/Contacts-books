@@ -32,11 +32,11 @@ def editar_etiquetas(mi_agenda: Agenda, nombre, contactos):
     if resultado:
         print("\nEl contacto ya tiene esa etiqueta")
         return
-    etiqueta_a_añadir = mi_agenda.añadir_etiqueta(nombre, etiqueta)
+    etiqueta_a_añadir = mi_agenda.añadir_etiqueta(nombre, etiqueta, contactos)
     if etiqueta_a_añadir:
         print(f"\nSe ha añadido la etiqueta al contacto {nombre}")
         print("\nEtiquetas del contacto\n")
-        mi_agenda.mostrar_etiquetas_de_un_contacto(nombre)
+        mi_agenda.mostrar_etiquetas_de_un_contacto(nombre, contactos)
     else:
         print("\nContacto no existe")
 
