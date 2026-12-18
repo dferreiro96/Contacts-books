@@ -263,8 +263,13 @@ class Agenda:
     def modificar_correo_electronico(self, contacto, nuevo_email, contactos):
         repetido = self.comprobar_correo(nuevo_email, contactos)
         if not repetido:
-            contacto.correo_electronico = nuevo_email
+            if isinstance(contacto, ContactoPersonal):
+                tabla = "Contactos_Personales"
+            else:
+                tabla = "Contactos_Laborales"
+            self.cursor.execute(f"UPDATE {tabla} SET correo_electronico = ? WHERE nombre = ?", (nuevo_email, contacto.nombre))
             self.conexion.commit()
+            contacto.correo_electronico = nuevo_email
             return True
         return False
 
