@@ -191,8 +191,8 @@ class Agenda:
                     return True
         return False
 
-    def comprobar_si_un_contacto_tiene_etiqueta_en_especifico(self, nombre, etiqueta):
-        for contacto in self.lista_de_contactos:
+    def comprobar_si_un_contacto_tiene_etiqueta_en_especifico(self, nombre, etiqueta, contactos):
+        for contacto in contactos:
             if contacto.nombre == nombre and etiqueta in contacto.etiquetas:
                 return True
         return False
