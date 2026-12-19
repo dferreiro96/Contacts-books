@@ -337,6 +337,7 @@ class Agenda:
 
     def exportar_csv(self):
         try:
+            contactos = self.descargar_todos_los_datos()
             with open(
                 "Agenda de contactos.csv", "w", encoding="utf-8-sig", newline=""
             ) as archivo:
@@ -352,7 +353,7 @@ class Agenda:
                 ]
                 escritor = csv.DictWriter(archivo, fieldnames=columnas)
                 escritor.writeheader()
-                for contacto in self.lista_de_contactos:
+                for contacto in contactos:
                     etiquetas_texto = ", ".join(contacto.etiquetas)
                     if isinstance(contacto, ContactoLaboral):
                         cumpleaños = "-"
