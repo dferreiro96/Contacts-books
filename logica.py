@@ -68,17 +68,23 @@ def no_tiene_etiquetas(mi_agenda: Agenda, nombre, contactos):
 
 def eliminar_etiquetas(mi_agenda: Agenda, nombre, contactos):
     print("\nSeleccione la etiqueta a eliminar\n")
-    for c in contactos:
-        if isinstance(c,ContactoPersonal):
-            tabla = "Contactos_Personales"
-        tabla = "Contactos_Laborales"
-    lista, cantidad_de_etiquetas = mi_agenda.mostrar_etiquetas_de_un_contacto(nombre, contactos)
+    lista, cantidad_de_etiquetas, c = mi_agenda.mostrar_etiquetas_de_un_contacto(nombre, contactos)
     opcion = pedir_opcion(range(1, cantidad_de_etiquetas + 1))
     eliminado = lista.pop(opcion - 1)
-    self.cursor.execute("SELECT etiquetas FROM ")
+    if isinstance(c, ContactoPersonal):
+        tabla = "Contactos_Personales"
+    else:
+        tabla = "Contactos_Laborales"
+    mi_agenda.cursor.execute(f"SELECT etiquetas FROM {tabla} WHERE nombre = ?", (nombre))
+    fila = mi_agenda.cursor.fetchone()
+    etiquetas = fila["etiquetas"].split(",")
+    etiquetas.remove(eliminado)
     print(f"\nHa eliminado la etiqueta '{eliminado}' del contacto {nombre}")
+    etiquetas_actualizadas = (",").join(etiquetas) if etiquetas else None
+    mi_agenda.cursor.execute(f"UPDATE {tabla} SET etiquetas = ? WHERE nombre = ?", (etiquetas_actualizadas,nombre))
+    c.etiquetas = etiquetas_actualizadas
     print(f"\nEtiquetas actuales de {nombre}\n")
-    mi_agenda.mostrar_etiquetas_de_un_contacto(nombre)
+    mi_agenda.mostrar_etiquetas_de_un_contacto(nombre, contactos)
 
 
 def modificar_fecha_de_cumpleaños(mi_agenda: Agenda, nombre, contactos):
