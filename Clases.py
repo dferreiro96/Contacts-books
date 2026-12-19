@@ -225,8 +225,9 @@ class Agenda:
 
     def eliminar_contactos(self, retorno):
         if retorno:
-            self.lista_de_contactos.clear()
-            self.guardar_json()
+            self.cursor.execute("DELETE * FROM Contactos_Personales")
+            self.cursor.execute("DELETE * FROM Contactos_Laborales")
+            self.conexion.commit()
             return True
         return False
 

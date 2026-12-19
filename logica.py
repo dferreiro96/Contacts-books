@@ -302,7 +302,7 @@ def gestionar_eliminar_contacto(mi_agenda: Agenda):
 
 
 def gestionar_eliminar_todos_los_contactos(mi_agenda: Agenda):
-    if not mi_agenda.lista_de_contactos:
+    if not mi_agenda.hay_datos_en_la_bd:
         print("\nAún no ha guardado ningún contacto")
     else:
         retorno = confirmacion_borrar_contactos(
