@@ -55,7 +55,7 @@ def main():
     finally:
         if mi_agenda is not None:
             mi_agenda.conexion.close()
-            print("\nConexión a la base de datos cerrada correctamente.")
+            print("Conexión a la base de datos cerrada correctamente.\n")
 
 
 if __name__ == "__main__":
