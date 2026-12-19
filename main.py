@@ -43,21 +43,19 @@ def main():
         print("\nHa salido satisfactoriamente del programa.\n")
 
     except KeyboardInterrupt:
-        print("\nSaliendo de emergencia por orden del usuario. \nGuardando datos")
-        if mi_agenda is not None:
-            # mi_agenda.guardar_json()
-            print("\nDatos guardados")
-        else:
-            print("No se pudo guardar porque la agenda no llegó a iniciarse.")
+        print(
+            "\nSaliendo por orden del usuario. Los cambios confirmados ya están en la base de datos."
+        )
 
     except Exception as e:
         print(f"\n[!] Ocurrió un error inesperado: {e}")
+        print(
+            "Los cambios ya confirmados están a salvo. La transacción en curso se revirtió automáticamente."
+        )
+    finally:
         if mi_agenda is not None:
-            print("Guardando datos...")
-            #  mi_agenda.guardar_json()
-            print("Datos guardados")
-        else:
-            print("No se pudo guardar porque la agenda no llegó a iniciarse.")
+            mi_agenda.conexion.close()
+            print("\nConexión a la base de datos cerrada correctamente.")
 
 
 if __name__ == "__main__":
