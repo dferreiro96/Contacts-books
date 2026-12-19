@@ -63,20 +63,27 @@ def no_tiene_etiquetas(mi_agenda: Agenda, nombre, contactos):
 
 def eliminar_etiquetas(mi_agenda: Agenda, nombre, contactos):
     print("\nSeleccione la etiqueta a eliminar\n")
-    lista, cantidad_de_etiquetas, c = mi_agenda.mostrar_etiquetas_de_un_contacto(nombre, contactos)
+    lista, cantidad_de_etiquetas, c = mi_agenda.mostrar_etiquetas_de_un_contacto(
+        nombre, contactos
+    )
     opcion = pedir_opcion(range(1, cantidad_de_etiquetas + 1))
     eliminado = lista[opcion - 1]
     if isinstance(c, ContactoPersonal):
         tabla = "Contactos_Personales"
     else:
         tabla = "Contactos_Laborales"
-    mi_agenda.cursor.execute(f"SELECT etiquetas FROM {tabla} WHERE nombre = ?", (nombre,))
+    mi_agenda.cursor.execute(
+        f"SELECT etiquetas FROM {tabla} WHERE nombre = ?", (nombre,)
+    )
     fila = mi_agenda.cursor.fetchone()
     etiquetas = fila["etiquetas"].split(",")
     etiquetas.remove(eliminado)
     print(f"\nHa eliminado la etiqueta '{eliminado}' del contacto {nombre}")
     etiquetas_actualizadas = (",").join(etiquetas) if etiquetas else None
-    mi_agenda.cursor.execute(f"UPDATE {tabla} SET etiquetas = ? WHERE nombre = ?", (etiquetas_actualizadas,nombre))
+    mi_agenda.cursor.execute(
+        f"UPDATE {tabla} SET etiquetas = ? WHERE nombre = ?",
+        (etiquetas_actualizadas, nombre),
+    )
     mi_agenda.conexion.commit()
     c.etiquetas = etiquetas
     if c.etiquetas != []:
@@ -87,7 +94,9 @@ def eliminar_etiquetas(mi_agenda: Agenda, nombre, contactos):
 
 
 def modificar_fecha_de_cumpleaños(mi_agenda: Agenda, nombre, contactos):
-    nueva_fecha_de_cumpleaños = mi_agenda.modificar_fecha_de_cumpleaños(nombre, contactos)
+    nueva_fecha_de_cumpleaños = mi_agenda.modificar_fecha_de_cumpleaños(
+        nombre, contactos
+    )
     if nueva_fecha_de_cumpleaños:
         print("\nHa cambiado la fecha de cumpleaños correctamente.")
 
@@ -103,7 +112,9 @@ def modificar_generica(funcion, mensaje, mensaje2):
 
 
 def modificar_etiquetas(mi_agenda: Agenda, nombre, contactos):
-    tiene_etiqueta = mi_agenda.comprobar_si_un_contacto_tiene_etiquetas(nombre, contactos)
+    tiene_etiqueta = mi_agenda.comprobar_si_un_contacto_tiene_etiquetas(
+        nombre, contactos
+    )
     if tiene_etiqueta is not None:
         tiene_etiquetas(mi_agenda, nombre, contactos)
         return True
@@ -113,7 +124,7 @@ def modificar_etiquetas(mi_agenda: Agenda, nombre, contactos):
 
 def gestionar_edicion_de_contactos(mi_agenda: Agenda):
     contactos = mi_agenda.descargar_todos_los_datos()
-    if contactos != []: 
+    if contactos != []:
         nombre = pedir_nombre()
         for contacto in contactos:
             if nombre in contacto.nombre:
@@ -123,7 +134,9 @@ def gestionar_edicion_de_contactos(mi_agenda: Agenda):
                     case 1:
                         nuevo_nombre = pedir_nombre()
                         modificar_generica(
-                            mi_agenda.modificar_nombre(contacto, nuevo_nombre, contactos),
+                            mi_agenda.modificar_nombre(
+                                contacto, nuevo_nombre, contactos
+                            ),
                             "el nombre del contacto",
                             "ese nombre",
                         )
@@ -131,7 +144,9 @@ def gestionar_edicion_de_contactos(mi_agenda: Agenda):
                     case 2:
                         nuevo_numero = pedir_telefono()
                         modificar_generica(
-                            mi_agenda.modificar_telefono(contacto, nuevo_numero, contactos),
+                            mi_agenda.modificar_telefono(
+                                contacto, nuevo_numero, contactos
+                            ),
                             "el número de teléfono",
                             "ese número de teléfono",
                         )
@@ -139,7 +154,9 @@ def gestionar_edicion_de_contactos(mi_agenda: Agenda):
                     case 3:
                         nuevo_email = pedir_correo_electronico()
                         modificar_generica(
-                            mi_agenda.modificar_correo_electronico(contacto, nuevo_email, contactos),
+                            mi_agenda.modificar_correo_electronico(
+                                contacto, nuevo_email, contactos
+                            ),
                             "la dirección de correo electrónica",
                             "esa dirección de correo electrónica",
                         )
@@ -151,8 +168,8 @@ def gestionar_edicion_de_contactos(mi_agenda: Agenda):
                         modificar_etiquetas(mi_agenda, nombre, contactos)
                         return True
                     case 6:
-                       return
-        
+                        return
+
         print("\nContacto no existe")
         return False
     else:
@@ -346,9 +363,5 @@ def pedir_datos_del_contacto_laboral(nombre, telefono):
     empresa = pedir_empresa()
     cargo = pedir_cargo()
     correo = pedir_correo_electronico()
-    mi_contacto_laboral = ContactoLaboral(
-        nombre, telefono, correo, empresa, cargo
-    )
+    mi_contacto_laboral = ContactoLaboral(nombre, telefono, correo, empresa, cargo)
     return mi_contacto_laboral
-
-

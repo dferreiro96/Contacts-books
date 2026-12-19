@@ -41,11 +41,11 @@ def main():
                 case 8:
                     break
         print("\nHa salido satisfactoriamente del programa.\n")
-                
+
     except KeyboardInterrupt:
         print("\nSaliendo de emergencia por orden del usuario. \nGuardando datos")
         if mi_agenda is not None:
-            #mi_agenda.guardar_json()
+            # mi_agenda.guardar_json()
             print("\nDatos guardados")
         else:
             print("No se pudo guardar porque la agenda no llegó a iniciarse.")
@@ -54,12 +54,10 @@ def main():
         print(f"\n[!] Ocurrió un error inesperado: {e}")
         if mi_agenda is not None:
             print("Guardando datos...")
-          #  mi_agenda.guardar_json()
+            #  mi_agenda.guardar_json()
             print("Datos guardados")
         else:
             print("No se pudo guardar porque la agenda no llegó a iniciarse.")
-            
-
 
 
 if __name__ == "__main__":

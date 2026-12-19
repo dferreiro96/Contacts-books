@@ -173,7 +173,6 @@ class Agenda:
         if retorno:
             etiqueta = pedir_etiqueta()
             contacto.añadir_etiqueta(etiqueta)
-            
 
     def añadir_etiqueta(self, nombre, etiqueta, contactos):
         for c in contactos:
@@ -185,13 +184,18 @@ class Agenda:
                     tabla = "Contactos_Laborales"
                 etiquetas_actualizadas = etiquetas + [etiqueta]
                 etiquetas_a_guardar = (",").join(etiquetas_actualizadas)
-                self.cursor.execute(f"UPDATE {tabla} SET etiquetas = ? WHERE nombre = ?", (etiquetas_a_guardar, nombre))
+                self.cursor.execute(
+                    f"UPDATE {tabla} SET etiquetas = ? WHERE nombre = ?",
+                    (etiquetas_a_guardar, nombre),
+                )
                 self.conexion.commit()
                 c.etiquetas.append(etiqueta)
                 return True
         return False
 
-    def comprobar_si_un_contacto_tiene_etiqueta_en_especifico(self, nombre, etiqueta, contactos):
+    def comprobar_si_un_contacto_tiene_etiqueta_en_especifico(
+        self, nombre, etiqueta, contactos
+    ):
         for contacto in contactos:
             if contacto.nombre == nombre and etiqueta in contacto.etiquetas:
                 return True
@@ -237,7 +241,9 @@ class Agenda:
                 tabla = "Contactos_Personales"
             else:
                 tabla = "Contactos_Laborales"
-            self.cursor.execute(f"DELETE FROM {tabla} WHERE nombre = ?", (contacto.nombre,))   
+            self.cursor.execute(
+                f"DELETE FROM {tabla} WHERE nombre = ?", (contacto.nombre,)
+            )
             self.conexion.commit()
             return True
         return False
@@ -268,7 +274,10 @@ class Agenda:
                 tabla = "Contactos_Personales"
             else:
                 tabla = "Contactos_Laborales"
-            self.cursor.execute(f"UPDATE {tabla} SET telefono = ? WHERE nombre = ?", (nuevo_numero_formateado, contacto.nombre))
+            self.cursor.execute(
+                f"UPDATE {tabla} SET telefono = ? WHERE nombre = ?",
+                (nuevo_numero_formateado, contacto.nombre),
+            )
             contacto.telefono = nuevo_numero_formateado
             self.conexion.commit()
             return True
@@ -281,7 +290,10 @@ class Agenda:
                 tabla = "Contactos_Personales"
             else:
                 tabla = "Contactos_Laborales"
-            self.cursor.execute(f"UPDATE {tabla} SET correo_electronico = ? WHERE nombre = ?", (nuevo_email, contacto.nombre))
+            self.cursor.execute(
+                f"UPDATE {tabla} SET correo_electronico = ? WHERE nombre = ?",
+                (nuevo_email, contacto.nombre),
+            )
             self.conexion.commit()
             contacto.correo_electronico = nuevo_email
             return True
@@ -291,7 +303,10 @@ class Agenda:
         for contacto in contactos:
             if isinstance(contacto, ContactoPersonal) and contacto.nombre == nombre:
                 nuevo_fecha_de_cumpleaños = pedir_fecha_cumple()
-                self.cursor.execute("UPDATE Contactos_Personales SET cumpleaños = ? WHERE nombre = ?", (nuevo_fecha_de_cumpleaños, contacto.nombre))
+                self.cursor.execute(
+                    "UPDATE Contactos_Personales SET cumpleaños = ? WHERE nombre = ?",
+                    (nuevo_fecha_de_cumpleaños, contacto.nombre),
+                )
                 self.conexion.commit()
                 contacto.cumpleaños = nuevo_fecha_de_cumpleaños
                 return True
