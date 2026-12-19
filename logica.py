@@ -70,7 +70,7 @@ def eliminar_etiquetas(mi_agenda: Agenda, nombre, contactos):
         tabla = "Contactos_Personales"
     else:
         tabla = "Contactos_Laborales"
-    mi_agenda.cursor.execute(f"SELECT etiquetas FROM {tabla} WHERE nombre = ?", (c.nombre))
+    mi_agenda.cursor.execute(f"SELECT etiquetas FROM {tabla} WHERE nombre = ?", (nombre,))
     fila = mi_agenda.cursor.fetchone()
     etiquetas = fila["etiquetas"].split(",")
     etiquetas.remove(eliminado)
@@ -78,8 +78,10 @@ def eliminar_etiquetas(mi_agenda: Agenda, nombre, contactos):
     etiquetas_actualizadas = (",").join(etiquetas) if etiquetas else None
     mi_agenda.cursor.execute(f"UPDATE {tabla} SET etiquetas = ? WHERE nombre = ?", (etiquetas_actualizadas,nombre))
     c.etiquetas = etiquetas_actualizadas
-    print(f"\nEtiquetas actuales de {nombre}\n")
-    mi_agenda.mostrar_etiquetas_de_un_contacto(nombre, contactos)
+    if c.etiquetas:
+        print(f"\nEtiquetas actuales de {nombre}\n")
+        mi_agenda.mostrar_etiquetas_de_un_contacto(nombre, contactos)
+    print(f"\nAhora {nombre} no posee etiquetas\n")
 
 
 def modificar_fecha_de_cumpleaños(mi_agenda: Agenda, nombre, contactos):

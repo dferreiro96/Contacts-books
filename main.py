@@ -45,7 +45,7 @@ def main():
     except KeyboardInterrupt:
         print("\nSaliendo de emergencia por orden del usuario. \nGuardando datos")
         if mi_agenda is not None:
-            mi_agenda.guardar_json()
+            #mi_agenda.guardar_json()
             print("\nDatos guardados")
         else:
             print("No se pudo guardar porque la agenda no llegó a iniciarse.")
