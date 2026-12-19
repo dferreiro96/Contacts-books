@@ -232,8 +232,12 @@ class Agenda:
 
     def eliminar_contactos_por_nombre(self, contacto, retorno):
         if retorno:
-            self.lista_de_contactos.remove(contacto)
-            self.guardar_json()
+            if isinstance(contacto, ContactoPersonal):
+                tabla = "Contactos_Personales"
+            else:
+                tabla = "Contactos_Laborales"
+            self.cursor.execute(f"DELETE FROM {tabla} WHERE nombre = ?", (contacto.nombre))   
+            self.conexion.commit()
             return True
         return False
 

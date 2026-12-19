@@ -70,7 +70,7 @@ def eliminar_etiquetas(mi_agenda: Agenda, nombre, contactos):
         tabla = "Contactos_Personales"
     else:
         tabla = "Contactos_Laborales"
-    mi_agenda.cursor.execute(f"SELECT etiquetas FROM {tabla} WHERE nombre = ?", (nombre))
+    mi_agenda.cursor.execute(f"SELECT etiquetas FROM {tabla} WHERE nombre = ?", (c.nombre))
     fila = mi_agenda.cursor.fetchone()
     etiquetas = fila["etiquetas"].split(",")
     etiquetas.remove(eliminado)
@@ -282,7 +282,7 @@ def gestionar_agregar_contactos(mi_agenda: Agenda):
 
 
 def gestionar_eliminar_contacto(mi_agenda: Agenda):
-    if not mi_agenda.lista_de_contactos:
+    if not mi_agenda.descargar_todos_los_datos():
         print("\nAún no ha guardado ningún contacto")
     else:
         nombre = pedir_nombre()
