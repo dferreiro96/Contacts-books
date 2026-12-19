@@ -53,8 +53,3 @@ def menu_editar_etiquetas():
     print("\n____Editar etiquetas_____\n")
     print("1. Añadir etiqueta")
     print("2. Eliminar etiqueta")
-
-
-def menu_añadir_etiquetas():
-    print("\n____Editar etiquetas_____\n")
-    print("1. Añadir etiqueta")
