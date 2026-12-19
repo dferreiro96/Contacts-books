@@ -50,7 +50,7 @@ def tiene_etiquetas(mi_agenda: Agenda, nombre, contactos):
         if opcion == 1:
             editar_etiquetas(mi_agenda, nombre, contactos)
         else:
-            eliminar_etiquetas(mi_agenda, nombre)
+            eliminar_etiquetas(mi_agenda, nombre, contactos)
 
 
 def no_tiene_etiquetas(mi_agenda: Agenda, nombre, contactos):
