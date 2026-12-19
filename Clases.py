@@ -184,7 +184,8 @@ class Agenda:
                 else:
                     tabla = "Contactos_Laborales"
                 etiquetas_actualizadas = etiquetas + [etiqueta]
-                self.cursor.execute(f"UPDATE {tabla} SET etiquetas = ? WHERE nombre = ?", (etiquetas_actualizadas, nombre))
+                etiquetas_a_guardar = (",").join(etiquetas_actualizadas)
+                self.cursor.execute(f"UPDATE {tabla} SET etiquetas = ? WHERE nombre = ?", (etiquetas_a_guardar, nombre))
                 self.conexion.commit()
                 c.etiquetas.append(etiqueta)
                 return True
