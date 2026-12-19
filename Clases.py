@@ -237,7 +237,7 @@ class Agenda:
                 tabla = "Contactos_Personales"
             else:
                 tabla = "Contactos_Laborales"
-            self.cursor.execute(f"DELETE FROM {tabla} WHERE nombre = ?", (contacto.nombre))   
+            self.cursor.execute(f"DELETE FROM {tabla} WHERE nombre = ?", (contacto.nombre,))   
             self.conexion.commit()
             return True
         return False
