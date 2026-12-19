@@ -77,11 +77,13 @@ def eliminar_etiquetas(mi_agenda: Agenda, nombre, contactos):
     print(f"\nHa eliminado la etiqueta '{eliminado}' del contacto {nombre}")
     etiquetas_actualizadas = (",").join(etiquetas) if etiquetas else None
     mi_agenda.cursor.execute(f"UPDATE {tabla} SET etiquetas = ? WHERE nombre = ?", (etiquetas_actualizadas,nombre))
-    c.etiquetas = etiquetas_actualizadas
-    if c.etiquetas:
+    mi_agenda.conexion.commit()
+    c.etiquetas = etiquetas
+    if c.etiquetas != []:
         print(f"\nEtiquetas actuales de {nombre}\n")
         mi_agenda.mostrar_etiquetas_de_un_contacto(nombre, contactos)
-    print(f"\nAhora {nombre} no posee etiquetas\n")
+    else:
+        print(f"\nAhora {nombre} no posee etiquetas\n")
 
 
 def modificar_fecha_de_cumpleaños(mi_agenda: Agenda, nombre, contactos):
