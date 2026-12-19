@@ -293,7 +293,7 @@ def gestionar_eliminar_contacto(mi_agenda: Agenda):
             )
             eliminado = mi_agenda.eliminar_contactos_por_nombre(contacto, retorno)
             if eliminado:
-                print(f"\nSe ha eliminado el contacto {contacto.nombre}")
+                print(f"\nSe ha eliminado el contacto {nombre}")
                 return
             else:
                 print("\nRegresando al menú principal")
