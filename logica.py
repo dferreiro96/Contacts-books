@@ -113,7 +113,7 @@ def modificar_etiquetas(mi_agenda: Agenda, nombre, contactos):
 
 def gestionar_edicion_de_contactos(mi_agenda: Agenda):
     contactos = mi_agenda.descargar_todos_los_datos()
-    if contactos is not None: 
+    if contactos != []: 
         nombre = pedir_nombre()
         for contacto in contactos:
             if nombre in contacto.nombre:
