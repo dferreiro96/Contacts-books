@@ -321,7 +321,7 @@ class Agenda:
                 etiquetas = contacto.etiquetas
                 for i, est in enumerate(etiquetas, start=1):
                     print(f"{i}. {est}")
-                return etiquetas, len(etiquetas)
+                return etiquetas, len(etiquetas), contacto
 
     def comprobar_si_un_contacto_tiene_etiquetas(self, nombre, contactos):
         for contacto in contactos:

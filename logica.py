@@ -66,12 +66,16 @@ def no_tiene_etiquetas(mi_agenda: Agenda, nombre, contactos):
             mi_agenda.mostrar_etiquetas_de_un_contacto(nombre, contactos)
 
 
-def eliminar_etiquetas(mi_agenda: Agenda, nombre):
+def eliminar_etiquetas(mi_agenda: Agenda, nombre, contactos):
     print("\nSeleccione la etiqueta a eliminar\n")
-    lista, cantidad_de_etiquetas = mi_agenda.mostrar_etiquetas_de_un_contacto(nombre)
+    for c in contactos:
+        if isinstance(c,ContactoPersonal):
+            tabla = "Contactos_Personales"
+        tabla = "Contactos_Laborales"
+    lista, cantidad_de_etiquetas = mi_agenda.mostrar_etiquetas_de_un_contacto(nombre, contactos)
     opcion = pedir_opcion(range(1, cantidad_de_etiquetas + 1))
     eliminado = lista.pop(opcion - 1)
-    mi_agenda.guardar_json()
+    self.cursor.execute("SELECT etiquetas FROM ")
     print(f"\nHa eliminado la etiqueta '{eliminado}' del contacto {nombre}")
     print(f"\nEtiquetas actuales de {nombre}\n")
     mi_agenda.mostrar_etiquetas_de_un_contacto(nombre)
