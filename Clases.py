@@ -163,6 +163,8 @@ class Agenda:
         return bool(any(telefono == contacto.telefono for contacto in contactos))
 
     def comprobar_correo(self, correo, contactos):
+        if correo == None:
+            return False
         return bool(
             any(correo == contacto.correo_electronico for contacto in contactos)
         )
