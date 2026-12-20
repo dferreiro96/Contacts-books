@@ -1,8 +1,11 @@
-import pytest
-from clases import Agenda, ContactoLaboral, ContactoPersonal
-from datetime import datetime, date
-from logica import modificar_etiquetas, gestionar_edicion_de_contactos
+from datetime import date, datetime
 from unittest.mock import patch
+
+import pytest
+
+from Clases import Agenda, ContactoLaboral, ContactoPersonal
+from logica import gestionar_edicion_de_contactos, modificar_etiquetas
+
 
 @pytest.fixture
 def agenda_de_prueba(tmp_path, monkeypatch):

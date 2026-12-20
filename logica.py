@@ -1,4 +1,4 @@
-from clases import Agenda, ContactoLaboral, ContactoPersonal
+from Clases import Agenda, ContactoLaboral, ContactoPersonal
 from menus import (
     menu_editar_etiquetas,
     menu_editar_por,
