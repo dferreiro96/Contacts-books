@@ -263,7 +263,7 @@ def contacto_familiar(mi_agenda, contactos):
     nombre = devolver_nombre(mi_agenda, contactos)
     if nombre == None:
         return False
-    telefono = devolver_telefono(mi_agenda)
+    telefono = devolver_telefono(mi_agenda, contactos)
     if telefono == None:
         return False
     contacto = pedir_datos_del_contacto_familiar(nombre, telefono)
