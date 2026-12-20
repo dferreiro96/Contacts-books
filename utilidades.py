@@ -63,20 +63,20 @@ def pedir_parentesco():
         else:
             print("\nNo puede introducir números o caracteres especiales aquí\n")
 
+
 def pedir_opcion_añadir_etiqueta():
     while True:
         añadir_etiqueta = (
-            input("\nDesea añadir una etiqueta al contacto (s/n)?: ")
-            .lower()
-            .strip()
+            input("\nDesea añadir una etiqueta al contacto (s/n)?: ").lower().strip()
         )
-        if añadir_etiqueta in ("s", "si", "sí"):  
+        if añadir_etiqueta in ("s", "si", "sí"):
             return True
         elif añadir_etiqueta in ("no", "n"):
             return False
         else:
             print("\nOpción inválida")
-            
+
+
 def pedir_opcion(opciones):
     while True:
         try:
@@ -87,14 +87,15 @@ def pedir_opcion(opciones):
                 print("\nOpción no válida")
         except ValueError:
             print("\nIntroduza un número válido")
-            
-    
+
+
 def formatear_numero_de_telefono(telefono):
     if len(telefono) == 8:
         return f"+53 {telefono[:1]}-{telefono[1:4]}-{telefono[4:]}"
     else:
         return telefono
-    
+
+
 def confirmacion_borrar_contactos(mensaje):
     while True:
         seguro = input(mensaje).strip().lower()
