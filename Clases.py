@@ -77,7 +77,7 @@ class Agenda:
                                 nombre TXT UNIQUE NOT NULL,
                                 telefono TXT UNIQUE NOT NULL,
                                 correo_electronico TXT UNIQUE NOT NULL,
-                                cumpleaños TXT,
+                                cumpleaños TXT NOT NULL,
                                 parentesco TXT,
                                 etiquetas TXT
                             )
