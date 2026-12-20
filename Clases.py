@@ -499,9 +499,11 @@ class Agenda:
         filas = self.cursor.fetchall()
         hoy = date.today()
         for fila in filas:
-            if fila["cumpleaños"] == hoy:
+            cumple = datetime.strptime(fila["cumpleaños"], "%Y-%m-%d").date()
+            if cumple.day == hoy.day and cumple.month == hoy.month:
                 lista_de_cumpleañeros.append(fila["nombre"])
-                print("\nHoy es el cumpleaños de: ")
-                for i, nombre in enumerate(lista_de_cumpleañeros, start=1):
-                    print(f"{i}. {nombre}")
-                    print("Envíale(s) felicidades !!")
+        if lista_de_cumpleañeros:
+            print("\nHoy es el cumpleaños de: ")
+            for i, nombre in enumerate(lista_de_cumpleañeros, start=1):
+                print(f"{i}. {nombre}")
+            print("Envíale(s) felicidades !!")
