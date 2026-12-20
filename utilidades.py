@@ -2,7 +2,11 @@ from datetime import datetime
 
 
 def pedir_nombre():
-    return input("\nNombre del contacto: ").title().strip()
+    while True:
+        nombre = input("\nNombre del contacto: ").title().strip()
+        if nombre:
+            return nombre
+        print("\nEl nombre no puede estar vacío")
 
 
 def pedir_etiqueta():
