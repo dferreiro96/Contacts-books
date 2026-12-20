@@ -476,24 +476,6 @@ class Agenda:
             contactos_personales.append(nuevo_contacto_personal)
         return contactos_personales
 
-    def descargar_datos(self):
-        lista_reconstituida = []
-        try:
-            lista_reconstituida = self.descargar_contacto_personal(lista_reconstituida)
-            lista_reconstituida = self.descargar_contacto_laboral(lista_reconstituida)
-            return lista_reconstituida
-
-        except (KeyError, TypeError, ValueError):
-            shutil.copy("Agenda.db", "Datos.back")
-            print(
-                "\nLos datos están corruptos. Se guardó una copia de seguridad en Datos.back"
-            )
-            return []
-
-        except FileNotFoundError:
-            print("\nNo existen datos previos. Se creará una nueva base de datos")
-            return []
-
     def hay_datos_en_la_bd(self):
         self.cursor.execute("SELECT COUNT(*) FROM Contactos_Personales")
         personales = self.cursor.fetchone()[0]
