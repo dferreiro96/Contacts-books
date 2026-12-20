@@ -202,7 +202,8 @@ class Agenda:
         return False
 
     def buscar_contacto_por_nombre(self, nombre):
-        for contacto in self.lista_de_contactos:
+        contactos = self.descargar_todos_los_datos()
+        for contacto in contactos:
             if contacto.nombre == nombre:
                 return contacto
         return None
