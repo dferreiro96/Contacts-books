@@ -114,9 +114,9 @@ def test_comprobar_si_un_contacto_tiene_etiqueta_en_especifico(
 
 
 def test_buscar_contacto_por_numero(agenda_de_prueba):
-    assert agenda_de_prueba.buscar_contacto_por_numero(12345) is None
-    assert agenda_de_prueba.buscar_contacto_por_numero(123) is not None
-    assert agenda_de_prueba.buscar_contacto_por_numero(53654891) is not None
+    assert agenda_de_prueba.buscar_contacto_por_numero("12345") is None
+    assert agenda_de_prueba.buscar_contacto_por_numero("123") is not None
+    assert agenda_de_prueba.buscar_contacto_por_numero("53654891") is not None
 
 
 def test_modificar_nombre(agenda_de_prueba, contactos_de_prueba):
@@ -157,7 +157,7 @@ def test_modificar_correo_electronico(agenda_de_prueba, contactos_de_prueba):
 
 def test_modificar_fecha_de_cumpleaños(agenda_de_prueba, contactos_de_prueba):
     nueva_fecha = date(2000, 10, 27)
-    with patch("clases.pedir_fecha_cumple", return_value=nueva_fecha):
+    with patch("Clases.pedir_fecha_cumple", return_value=nueva_fecha):
         contacto_laboral = agenda_de_prueba.modificar_fecha_de_cumpleaños(
             "Juan", contactos_de_prueba
         )
@@ -232,7 +232,7 @@ def test_añadir_etiqueta(contacto_de_prueba1):
 
 
 def test_agregar_contacto(agenda_de_prueba, contacto_de_prueba1):
-    with patch("clases.pedir_etiqueta", return_value="etiqueta cualquiera"):
+    with patch("Clases.pedir_etiqueta", return_value="etiqueta cualquiera"):
         agenda_de_prueba.agregar_contacto(contacto_de_prueba1, retorno=True)
     assert "etiqueta cualquiera" in contacto_de_prueba1.etiquetas
 
