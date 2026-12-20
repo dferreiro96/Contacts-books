@@ -249,10 +249,10 @@ def devolver_nombre(mi_agenda: Agenda, contactos):
     return nombre
 
 
-def devolver_telefono(mi_agenda):
+def devolver_telefono(mi_agenda:Agenda, contactos):
     telefono = pedir_telefono()
     telefono_format = formatear_numero_de_telefono(telefono)
-    comprobar_telefono_repetido = mi_agenda.comprobar_telefono(telefono_format)
+    comprobar_telefono_repetido = mi_agenda.comprobar_telefono(telefono_format, contactos)
     if comprobar_telefono_repetido:
         print("\nYa existe un contacto con ese número de teléfono")
         return None
