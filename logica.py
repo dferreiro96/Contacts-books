@@ -259,7 +259,7 @@ def devolver_telefono(mi_agenda:Agenda, contactos):
     return telefono_format
 
 
-def contacto_familiar(mi_agenda, contactos):
+def contacto_familiar(mi_agenda:Agenda, contactos):
     nombre = devolver_nombre(mi_agenda, contactos)
     if nombre == None:
         return False
