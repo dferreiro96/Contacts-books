@@ -5,7 +5,7 @@ from unittest.mock import patch
 
 import pytest
 
-from Clases import Agenda, ContactoLaboral, ContactoPersonal
+from clases import Agenda, ContactoLaboral, ContactoPersonal
 
 
 @pytest.fixture
@@ -157,7 +157,7 @@ def test_modificar_correo_electronico(agenda_de_prueba, contactos_de_prueba):
 
 def test_modificar_fecha_de_cumpleaños(agenda_de_prueba, contactos_de_prueba):
     nueva_fecha = date(2000, 10, 27)
-    with patch("Clases.pedir_fecha_cumple", return_value=nueva_fecha):
+    with patch("clases.pedir_fecha_cumple", return_value=nueva_fecha):
         contacto_laboral = agenda_de_prueba.modificar_fecha_de_cumpleaños(
             "Juan", contactos_de_prueba
         )
@@ -232,7 +232,7 @@ def test_añadir_etiqueta(contacto_de_prueba1):
 
 
 def test_agregar_contacto(agenda_de_prueba, contacto_de_prueba1):
-    with patch("Clases.pedir_etiqueta", return_value="etiqueta cualquiera"):
+    with patch("clases.pedir_etiqueta", return_value="etiqueta cualquiera"):
         agenda_de_prueba.agregar_contacto(contacto_de_prueba1, retorno=True)
     assert "etiqueta cualquiera" in contacto_de_prueba1.etiquetas
 

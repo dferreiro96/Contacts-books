@@ -3,7 +3,7 @@ from unittest.mock import patch
 
 import pytest
 
-from Clases import Agenda, ContactoLaboral, ContactoPersonal
+from clases import Agenda, ContactoLaboral, ContactoPersonal
 from logica import gestionar_edicion_de_contactos, modificar_etiquetas
 
 
@@ -85,5 +85,5 @@ def test_gestionar_edicion_de_fecha_de_cumpleaños_contacto_que_existe(
 ):
     with patch("logica.pedir_nombre", return_value="Pedro"):
         with patch("logica.pedir_opcion", return_value=4):
-            with patch("Clases.pedir_fecha_cumple", return_value=date(2000, 10, 12)):
+            with patch("clases.pedir_fecha_cumple", return_value=date(2000, 10, 12)):
                 assert gestionar_edicion_de_contactos(agenda_de_prueba) == True
