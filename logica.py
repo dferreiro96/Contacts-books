@@ -289,7 +289,8 @@ def contacto_laboral(mi_agenda):
     return True
 
 
-def gestionar_agregar_contactos(mi_agenda: Agenda, contactos):
+def gestionar_agregar_contactos(mi_agenda: Agenda):
+    contactos = mi_agenda.descargar_todos_los_datos()
     menu_tipo_de_contacto()
     opcion = pedir_opcion([1, 2, 3])
     if opcion == 1:
