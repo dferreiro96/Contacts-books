@@ -74,12 +74,12 @@ class Agenda:
         self.cursor.execute("""
                             CREATE TABLE IF NOT EXISTS Contactos_Personales(
                                 id INTEGER PRIMARY KEY AUTOINCREMENT,
-                                nombre TXT UNIQUE NOT NULL,
-                                telefono TXT UNIQUE NOT NULL,
-                                correo_electronico TXT UNIQUE NOT NULL,
-                                cumpleaños TXT NOT NULL,
-                                parentesco TXT,
-                                etiquetas TXT
+                                nombre TEXT UNIQUE NOT NULL,
+                                telefono TEXT UNIQUE NOT NULL,
+                                correo_electronico TEXT,
+                                cumpleaños TEXT NOT NULL,
+                                parentesco TEXT,
+                                etiquetas TEXT
                             )
                             """)
 
@@ -87,12 +87,12 @@ class Agenda:
         self.cursor.execute("""
                                 CREATE TABLE IF NOT EXISTS Contactos_Laborales(
                                     id INTEGER PRIMARY KEY AUTOINCREMENT,
-                                    nombre TXT UNIQUE NOT NULL,
-                                    telefono TXT UNIQUE NOT NULL,
-                                    correo_electronico TXT UNIQUE NOT NULL,
-                                    empresa TXT,
-                                    cargo TXT,
-                                    etiquetas TXT
+                                    nombre TEXT UNIQUE NOT NULL,
+                                    telefono TEXT UNIQUE NOT NULL,
+                                    correo_electronico TEXT,
+                                    empresa TEXT,
+                                    cargo TEXT,
+                                    etiquetas TEXT
                                 )
                                 """)
 
