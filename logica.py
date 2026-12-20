@@ -297,7 +297,7 @@ def gestionar_agregar_contactos(mi_agenda: Agenda):
         contacto_familiar(mi_agenda, contactos)
         return True
     elif opcion == 2:
-        contacto_laboral(mi_agenda)
+        contacto_laboral(mi_agenda, contactos)
         return True
     else:
         return False
