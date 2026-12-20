@@ -240,9 +240,9 @@ def gestionar_mostrar_contactos(mi_agenda: Agenda):
             return
 
 
-def devolver_nombre(mi_agenda):
+def devolver_nombre(mi_agenda: Agenda, contactos):
     nombre = pedir_nombre()
-    comprobar_nombre_repetido = mi_agenda.comprobar_nombre(nombre)
+    comprobar_nombre_repetido = mi_agenda.comprobar_nombre(nombre, contactos)
     if comprobar_nombre_repetido:
         print("\nYa existe un contacto con ese nombre")
         return None
