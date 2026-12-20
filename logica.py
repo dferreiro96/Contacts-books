@@ -289,11 +289,11 @@ def contacto_laboral(mi_agenda):
     return True
 
 
-def gestionar_agregar_contactos(mi_agenda: Agenda):
+def gestionar_agregar_contactos(mi_agenda: Agenda, contactos):
     menu_tipo_de_contacto()
     opcion = pedir_opcion([1, 2, 3])
     if opcion == 1:
-        contacto_familiar(mi_agenda)
+        contacto_familiar(mi_agenda, contactos)
         return True
     elif opcion == 2:
         contacto_laboral(mi_agenda)
